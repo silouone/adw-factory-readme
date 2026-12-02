@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 800" width="1180" height="800" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
+      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
+      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
+      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
+      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
+      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
+      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
+    </marker>
+    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
+    </marker>
+    <style><![CDATA[
+      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
+      .sub   { font-size: 15px; fill: #E2E8F0; }
+      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
+      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
+      .powner{ font-size: 12px; }
+      .pill  { font-size: 12px; fill: #F1F5F9; }
+      .dbl   { font-size: 14px; fill: #FFFFFF; }
+      .cap   { font-size: 13px; fill: #E2E8F0; }
+      .lg    { font-size: 13px; fill: #F1F5F9; }
+      .tiny  { font-size: 11px; fill: #E2E8F0; }
+
+      /* Entrance choreography. Every element starts hidden and settles into its
+         final state with `forwards`, so the last frame IS the readable diagram.
+         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
+         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
+         block below is the fallback: it forces the settled state for anyone who
+         asks for less motion, and for any renderer that would not animate. */
+      .blk   { opacity: 0; transform: translateY(10px);
+               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
+      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
+      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
+               animation: draw 0.85s ease forwards; }
+      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
+               transform-origin: center;
+               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
+      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
+      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
+      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
+      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
+      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
+      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
+      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
+      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
+
+      @keyframes f      { to { opacity: 1; } }
+      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
+      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
+      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
+      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
+      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
+      }
+    ]]></style>
+  </defs>
+
+  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">One Workspace interface. Three places to run it.</text>
+  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">a flag picks where the agent runs; the lanes are written against one interface</text>
+  <g class="blk a1">
+    <rect x="330" y="112" width="520" height="42" rx="12" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="pill mono" x="590" y="139" text-anchor="middle">adw run --isolation worktree | container | remote</text>
+  </g>
+  <line class="ln a2" x1="590" y1="156" x2="590" y2="176" stroke="#94A3B8" stroke-width="2" marker-end="url(#ag)"/>
+  <g class="pop a2">
+    <g class="pulse">    <rect x="300" y="180" width="580" height="54" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/></g>
+  <text filter="url(#tss)" class="pname mono" x="590" y="204" text-anchor="middle">interface Workspace</text>
+  <text filter="url(#tss)" class="tiny mono" x="590" y="224" text-anchor="middle">kind &#183; path &#183; exec &#183; agentEnv &#183; agentSpawn &#183; push &#183; hardStop &#183; teardown</text>
+  </g>
+  <line class="ln a3" x1="590" y1="236" x2="210" y2="262" stroke="#475569" stroke-width="1.6"/>
+  <g class="blk a4">
+    <rect x="40" y="266" width="340" height="112" rx="14" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname mono" x="60" y="296" fill="#FFFFFF">worktree</text>
+    <rect x="190" y="279" width="172" height="24" rx="7" fill="#0F172A" stroke="#34D399" stroke-width="1.4"/>
+  <text filter="url(#tss)" class="tiny mono" x="276" y="296" text-anchor="middle" fill="#34D399">free &#183; the default</text>
+  <text filter="url(#tss)" class="pill mono" x="60" y="330">just run &lt;id&gt;</text>
+  <text filter="url(#tss)" class="tiny mono" x="60" y="356">needs: nothing beyond the install</text>
+  </g>
+  <line class="ln a7" x1="210" y1="380" x2="210" y2="392" stroke="#34D399" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a7">
+    <rect x="40" y="394" width="340" height="52" rx="10" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="56" y="415">1 code in: git worktree add</text>
+  <text filter="url(#tss)" class="tiny mono" x="56" y="435">fetch, cut adw/&lt;id&gt; from origin/&lt;base&gt;</text>
+  </g>
+  <line class="ln a8" x1="210" y1="446" x2="210" y2="458" stroke="#34D399" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a8">
+    <rect x="40" y="460" width="340" height="52" rx="10" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="56" y="481">2 agent: on your machine</text>
+  <text filter="url(#tss)" class="tiny mono" x="56" y="501">your host Claude login, found via HOME</text>
+  </g>
+  <line class="ln a9" x1="210" y1="512" x2="210" y2="524" stroke="#34D399" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a9">
+    <rect x="40" y="526" width="340" height="52" rx="10" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="56" y="547">3 setup + gates: on the host</text>
+  <text filter="url(#tss)" class="tiny mono" x="56" y="567">remote gate hosts work here only</text>
+  </g>
+  <line class="ln a10" x1="210" y1="578" x2="210" y2="590" stroke="#34D399" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a10">
+    <rect x="40" y="592" width="340" height="52" rx="10" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="56" y="613">4 push: from the worktree</text>
+  <text filter="url(#tss)" class="tiny mono" x="56" y="633">git push -u origin, your keyring gh</text>
+  </g>
+  <line class="ln a11" x1="210" y1="644" x2="210" y2="656" stroke="#34D399" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a11">
+    <rect x="40" y="658" width="340" height="52" rx="10" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="56" y="679">5 blocked: worktree kept</text>
+  <text filter="url(#tss)" class="tiny mono" x="56" y="699">TTL sweep after 168 h, or adw clean</text>
+  </g>
+  <line class="ln a4" x1="590" y1="236" x2="590" y2="262" stroke="#475569" stroke-width="1.6"/>
+  <g class="blk a5">
+    <rect x="420" y="266" width="340" height="112" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname mono" x="440" y="296" fill="#FFFFFF">container</text>
+    <rect x="570" y="279" width="172" height="24" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4"/>
+  <text filter="url(#tss)" class="tiny mono" x="656" y="296" text-anchor="middle" fill="#38BDF8">local compute &#183; docker</text>
+  <text filter="url(#tss)" class="pill mono" x="440" y="330">just run-container &lt;id&gt;</text>
+  <text filter="url(#tss)" class="tiny mono" x="440" y="356">needs: just image, CLAUDE_CODE_OAUTH_TOKEN</text>
+  </g>
+  <line class="ln a7" x1="590" y1="380" x2="590" y2="392" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a7">
+    <rect x="420" y="394" width="340" height="52" rx="10" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="436" y="415">1 code in: a git bundle</text>
+  <text filter="url(#tss)" class="tiny mono" x="436" y="435">docker run adw-agent, docker cp, fetch</text>
+  </g>
+  <line class="ln a8" x1="590" y1="446" x2="590" y2="458" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a8">
+    <rect x="420" y="460" width="340" height="52" rx="10" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="436" y="481">2 agent: inside the container</text>
+  <text filter="url(#tss)" class="tiny mono" x="436" y="501">docker exec -i; token at exec time only</text>
+  </g>
+  <line class="ln a9" x1="590" y1="512" x2="590" y2="524" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a9">
+    <rect x="420" y="526" width="340" height="52" rx="10" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="436" y="547">3 setup + gates: in the container</text>
+  <text filter="url(#tss)" class="tiny mono" x="436" y="567">the same commands, through exec</text>
+  </g>
+  <line class="ln a10" x1="590" y1="578" x2="590" y2="590" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a10">
+    <rect x="420" y="592" width="340" height="52" rx="10" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="436" y="613">4 push: from the host</text>
+  <text filter="url(#tss)" class="tiny mono" x="436" y="633">no origin inside; token from gh auth token</text>
+  </g>
+  <line class="ln a11" x1="590" y1="644" x2="590" y2="656" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a11">
+    <rect x="420" y="658" width="340" height="52" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="436" y="679">5 blocked: container EXITED</text>
+  <text filter="url(#tss)" class="tiny mono" x="436" y="699">kept for autopsy; adw clean removes it</text>
+  </g>
+  <line class="ln a5" x1="590" y1="236" x2="970" y2="262" stroke="#475569" stroke-width="1.6"/>
+  <g class="blk a6">
+    <rect x="800" y="266" width="340" height="112" rx="14" fill="#0F172A" stroke="#F87171" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname mono" x="820" y="296" fill="#FFFFFF">remote</text>
+    <rect x="950" y="279" width="172" height="24" rx="7" fill="#0F172A" stroke="#F87171" stroke-width="1.4"/>
+  <text filter="url(#tss)" class="tiny mono" x="1036" y="296" text-anchor="middle" fill="#F87171">BILLED &#183; E2B sandbox</text>
+  <text filter="url(#tss)" class="pill mono" x="820" y="330">just run-remote &lt;id&gt;</text>
+  <text filter="url(#tss)" class="tiny mono" x="820" y="356">needs: E2B_API_KEY, e2b-template, token</text>
+  </g>
+  <line class="ln a7" x1="970" y1="380" x2="970" y2="392" stroke="#F87171" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a7">
+    <rect x="800" y="394" width="340" height="52" rx="10" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="816" y="415">1 code in: a git bundle</text>
+  <text filter="url(#tss)" class="tiny mono" x="816" y="435">Sandbox.create, root relock, files.write</text>
+  </g>
+  <line class="ln a8" x1="970" y1="446" x2="970" y2="458" stroke="#F87171" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a8">
+    <rect x="800" y="460" width="340" height="52" rx="10" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="816" y="481">2 agent: inside the sandbox</text>
+  <text filter="url(#tss)" class="tiny mono" x="816" y="501">token per command, never in the image</text>
+  </g>
+  <line class="ln a9" x1="970" y1="512" x2="970" y2="524" stroke="#F87171" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a9">
+    <rect x="800" y="526" width="340" height="52" rx="10" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="816" y="547">3 setup + gates: in the sandbox</text>
+  <text filter="url(#tss)" class="tiny mono" x="816" y="567">2 vCPU / 4 GB unless target sets sandbox</text>
+  </g>
+  <line class="ln a10" x1="970" y1="578" x2="970" y2="590" stroke="#F87171" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a10">
+    <rect x="800" y="592" width="340" height="52" rx="10" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="816" y="613">4 push: from the host</text>
+  <text filter="url(#tss)" class="tiny mono" x="816" y="633">no origin inside; bundle out by files.read</text>
+  </g>
+  <line class="ln a11" x1="970" y1="644" x2="970" y2="656" stroke="#F87171" stroke-width="1.6" marker-end="url(#ag)"/>
+  <g class="blk a11">
+    <rect x="800" y="658" width="340" height="52" rx="10" fill="#0F172A" stroke="#F87171" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="816" y="679">5 blocked: sandbox paused</text>
+  <text filter="url(#tss)" class="tiny mono" x="816" y="699">filesystem only (keepMemory: false)</text>
+  </g>
+  <g class="fade a13">
+  <text filter="url(#tss)" class="cap mono" x="590" y="752" text-anchor="middle">nothing escalates on its own &#8212; isolation is a flag you type. --provider codex is worktree only.</text>
+  <text filter="url(#tss)" class="cap mono" x="590" y="776" text-anchor="middle">container and remote keep no origin and no push token inside: the gate-green branch leaves as a bundle.</text>
+  </g>
+</svg>

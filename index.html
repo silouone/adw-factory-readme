@@ -29,192 +29,7 @@ body { margin: 0; background: var(--bgColor-default, #fff); }
 Deterministic TypeScript owns the graph. Coding agents are bounded nodes inside it.</p>
 </blockquote>
 <p align="center">
-  <svg role="img" aria-label="A ticket written by the operator enters a deterministic control plane — dispatch and baseline, the lane's agent stages, the target's gates with a bounded repair loop, a multi-axis review with a bounded fix loop, rebase and push, open-pr — and leaves as a pull request the operator merges; every node drops evidence into runs/&lt;runId&gt;/" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" style="width:100%;max-width:880px;height:auto" font-family="Inter, system-ui, sans-serif">
-  <defs>
-    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
-    </marker>
-    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
-    </marker>
-    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
-    </marker>
-    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
-    </marker>
-    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
-    </marker>
-    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
-    </marker>
-    <style><![CDATA[
-      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
-      .sub   { font-size: 15px; fill: #E2E8F0; }
-      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
-      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
-      .powner{ font-size: 12px; }
-      .pill  { font-size: 12px; fill: #F1F5F9; }
-      .dbl   { font-size: 14px; fill: #FFFFFF; }
-      .cap   { font-size: 13px; fill: #E2E8F0; }
-      .lg    { font-size: 13px; fill: #F1F5F9; }
-      .tiny  { font-size: 11px; fill: #E2E8F0; }
-
-      /* Entrance choreography. Every element starts hidden and settles into its
-         final state with `forwards`, so the last frame IS the readable diagram.
-         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
-         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
-         block below is the fallback: it forces the settled state for anyone who
-         asks for less motion, and for any renderer that would not animate. */
-      .blk   { opacity: 0; transform: translateY(10px);
-               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
-      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
-      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
-               animation: draw 0.85s ease forwards; }
-      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
-               transform-origin: center;
-               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
-      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
-      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
-      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
-      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
-      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
-      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
-      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
-      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
-
-      @keyframes f      { to { opacity: 1; } }
-      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
-      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
-      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
-      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
-      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
-
-      @media (prefers-reduced-motion: reduce) {
-        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
-      }
-    ]]></style>
-  </defs>
-
-  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">Humans at the two ends. Never the middle.</text>
-  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">just run &lt;ticket-id&gt;</text>
-  <g class="fade a05">
-    <rect x="246" y="132" width="708" height="300" rx="16" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="7 6"/>
-  <text filter="url(#tss)" class="cap mono" x="258" y="126">src/pipeline/engine.ts &#8212; deterministic control plane, zero human turns</text>
-  </g>
-  <line class="ln a1" x1="262" y1="322" x2="938" y2="322" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
-  <g class="blk a1">
-    <rect x="36" y="282" width="186" height="80" rx="12" fill="#0F172A" stroke="#A78BFA" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="129" y="314" text-anchor="middle">ticket .md</text>
-  <text filter="url(#tss)" class="powner mono" x="129" y="338" text-anchor="middle" fill="#A78BFA">operator writes</text>
-    <line x1="224" y1="322" x2="244" y2="322" stroke="#A78BFA" stroke-width="2" marker-end="url(#av)"/>
-  </g>
-  <g class="blk a2">
-    <rect x="262" y="282" width="106" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="315" y="312" text-anchor="middle">dispatch</text>
-  <text filter="url(#tss)" class="pname" x="315" y="334" text-anchor="middle">baseline</text>
-    <rect x="262" y="374" width="106" height="26" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
-  <text filter="url(#tss)" class="pill mono" x="315" y="392" text-anchor="middle">lock&#183;base</text>
-  </g>
-  <g class="blk a3">
-    <rect x="376" y="282" width="106" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="429" y="318" text-anchor="middle">plan&#183;build</text>
-  <text filter="url(#tss)" class="powner mono" x="429" y="340" text-anchor="middle" fill="#38BDF8">agents</text>
-    <rect x="376" y="374" width="106" height="26" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
-  <text filter="url(#tss)" class="pill mono" x="429" y="392" text-anchor="middle">1&#8211;4 per lane</text>
-  </g>
-  <g class="blk a4">
-    <rect x="490" y="282" width="106" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="543" y="318" text-anchor="middle">gates</text>
-  <text filter="url(#tss)" class="powner mono" x="543" y="340" text-anchor="middle" fill="#34D399">target cmds</text>
-    <rect x="490" y="374" width="106" height="26" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
-  <text filter="url(#tss)" class="pill mono" x="543" y="392" text-anchor="middle">lint&#183;test&#8230;</text>
-  </g>
-  <g class="blk a5">
-    <rect x="604" y="282" width="106" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="657" y="318" text-anchor="middle">review</text>
-  <text filter="url(#tss)" class="powner mono" x="657" y="340" text-anchor="middle" fill="#38BDF8">multi-axis</text>
-    <rect x="604" y="374" width="106" height="26" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
-  <text filter="url(#tss)" class="pill mono" x="657" y="392" text-anchor="middle">read-only</text>
-  </g>
-  <g class="blk a6">
-    <rect x="718" y="282" width="106" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="771" y="312" text-anchor="middle">rebase</text>
-  <text filter="url(#tss)" class="pname" x="771" y="334" text-anchor="middle">push</text>
-    <rect x="718" y="374" width="106" height="26" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
-  <text filter="url(#tss)" class="pill mono" x="771" y="392" text-anchor="middle">onto new base</text>
-  </g>
-  <g class="blk a7">
-    <rect x="832" y="282" width="106" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="885" y="318" text-anchor="middle">open-pr</text>
-  <text filter="url(#tss)" class="powner mono" x="885" y="340" text-anchor="middle" fill="#34D399">gh</text>
-    <rect x="832" y="374" width="106" height="26" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
-  <text filter="url(#tss)" class="pill mono" x="885" y="392" text-anchor="middle">ready / draft</text>
-  </g>
-  <g class="fade a8">
-    <rect x="490" y="166" width="106" height="56" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="543" y="190" text-anchor="middle">repair</text>
-  <text filter="url(#tss)" class="powner mono" x="543" y="210" text-anchor="middle" fill="#FBBF24">&#8804;3 rounds</text>
-    <path d="M520,278 L520,226" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
-    <path d="M566,226 L566,278" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
-  </g>
-  <g class="fade a9">
-    <rect x="604" y="166" width="106" height="56" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="657" y="190" text-anchor="middle">review-fix</text>
-  <text filter="url(#tss)" class="powner mono" x="657" y="210" text-anchor="middle" fill="#FBBF24">&#8804;2 rounds</text>
-    <path d="M634,278 L634,226" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
-    <path d="M680,226 L680,278" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
-  </g>
-  <g class="blk a10">
-    <line x1="956" y1="322" x2="976" y2="322" stroke="#A78BFA" stroke-width="2" marker-end="url(#av)"/>
-    <rect x="980" y="282" width="164" height="80" rx="12" fill="#0F172A" stroke="#A78BFA" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="1062" y="314" text-anchor="middle">pull request</text>
-  <text filter="url(#tss)" class="powner mono" x="1062" y="338" text-anchor="middle" fill="#A78BFA">operator merges</text>
-  </g>
-  <g fill="none" stroke="#94A3B8" stroke-width="1.4">
-    <path class="ln a10" d="M315,404 L315,462"/>
-    <path class="ln a11" d="M429,404 L429,462"/>
-    <path class="ln a12" d="M543,404 L543,462"/>
-    <path class="ln a13" d="M657,404 L657,462"/>
-    <path class="ln a13" d="M771,404 L771,462"/>
-    <path class="ln a13" d="M885,404 L885,462"/>
-    <path class="ln a13" d="M315,462 L885,462"/>
-    <path class="ln a14" d="M600,462 L600,482" stroke-width="2" marker-end="url(#ag)"/>
-  </g>
-  <g class="pop a15">
-    <g class="pulse">    <rect x="270" y="486" width="660" height="66" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/></g>
-  <text filter="url(#tss)" class="dbl mono" x="600" y="514" text-anchor="middle">runs/&lt;runId&gt;/ &#8212; journal.jsonl &#183; spans/ &#183; transcripts/ &#183; artifacts/</text>
-  <text filter="url(#tss)" class="cap mono" x="600" y="537" text-anchor="middle">the engine brackets every node &#8212; a node cannot execute unjournaled</text>
-  </g>
-  <g class="fade a16">
-    <rect x="36" y="590" width="14" height="14" rx="4" fill="#0F172A" stroke="#A78BFA" stroke-width="2"/>
-  <text filter="url(#tss)" class="lg mono" x="60" y="602">human</text>
-    <rect x="146" y="590" width="14" height="14" rx="4" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="lg mono" x="170" y="602">deterministic node</text>
-    <rect x="340" y="590" width="14" height="14" rx="4" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="lg mono" x="364" y="602">agent node</text>
-    <rect x="480" y="590" width="14" height="14" rx="4" fill="#0F172A" stroke="#FBBF24" stroke-width="2"/>
-  <text filter="url(#tss)" class="lg mono" x="504" y="602">bounded loop</text>
-  <text filter="url(#tss)" class="lg" x="1144" y="602" text-anchor="end">outcome: green &#183; blocked &#183; deferred &#183; outage &#183; skipped</text>
-  </g>
-</svg>
-
+  <a target="_blank" rel="noopener noreferrer" href="images/00_ticket_to_pr.svg"><img src="images/00_ticket_to_pr.svg" alt="A ticket written by the operator enters a deterministic control plane — dispatch and baseline, the lane's agent stages, the target's gates with a bounded repair loop, a multi-axis review with a bounded fix loop, rebase and push, open-pr — and leaves as a pull request the operator merges; every node drops evidence into runs/&lt;runId&gt;/" width="880" style="max-width: 100%;"></a>
 </p>
 <p>Anyone can get an agent to write code once. Very few people get the same result
 twice. A software factory bets that the <em>second</em> run should look like the first.</p>
@@ -247,10 +62,10 @@ points: writing the ticket and merging the PR. Never in the middle.</p>
 <a href="#tickets-the-input-contract">Tickets</a> · <a href="#targets-onboarding-a-repo">Targets</a> · <a href="#prompts">Prompts</a>
 </li>
 <li>
-<a href="#observability-and-the-learning-loop">Observability and the learning loop</a> · <a href="#command-reference">Command reference</a>
+<a href="#the-board-adw-web">The board: <code>adw web</code></a> · <a href="#observability-and-the-learning-loop">Observability and the learning loop</a> · <a href="#command-reference">Command reference</a>
 </li>
 <li>
-<a href="#where-it-can-still-fail">Where it can still fail</a> · <a href="#repo-layout">Repo layout</a> · <a href="#documents-in-the-order-they-bind">Documents</a>
+<a href="#where-it-can-still-fail">Where it can still fail</a> · <a href="#glossary">Glossary</a> · <a href="#repo-layout">Repo layout</a> · <a href="#documents-in-the-order-they-bind">Documents</a>
 </li>
 </ul>
 <hr>
@@ -264,7 +79,8 @@ agent stage runs on the gear the routing table gives it, with floors and
 escalation. A new target starts with routing <code>off</code> and opts in.</li>
 <li>
 <strong>Some parts only record.</strong> The requirement trace maps <code>R&lt;n&gt;</code> lines to code and
-feeds the reviewers, but never fails a run. The decision oracle is wired but no
+never fails a run. A requirement with no proving test does become a hard spec
+finding, which can cost one review-fix round. The decision oracle is wired but no
 node consults it yet.</li>
 <li>
 <strong>The learning loop records</strong> friction and failures. <code>adw retro</code>, <code>adw improve</code> and
@@ -380,6 +196,9 @@ just test-fast  <span class="pl-c"><span class="pl-c">#</span> the deterministic
 <p><strong><code>GITHUB_TOKEN</code> / <code>GH_TOKEN</code> must be unset.</strong> <code>adw run</code>, <code>sync</code>, <code>web</code> and
 <code>publish</code> refuse to start with either set, because a stray token silently
 changes which identity opens and pushes PRs. Use <code>gh auth login</code> (keyring).</p>
+<p><strong>Keep the clone current.</strong> <code>adw run</code> fetches the factory's own <code>origin</code> and
+refuses to start when this checkout is behind it on code, so a stale factory
+never replays a bug that is already fixed. <code>--allow-behind</code> runs it pinned anyway.</p>
 </blockquote>
 <p><strong>On a Linux server</strong>, <code>README-selfhost.md</code> runs the factory
 under docker compose: a daemon, the web console, and a gate-runner sidecar that is
@@ -399,7 +218,9 @@ bugs, each with a queued <code>bug</code> ticket, and writes its target:</p>
                                <span class="pl-c"><span class="pl-c">#</span> and prints one dispatch line per seeded bug</span>
 TARGET=adw-demo just run <span class="pl-k">&lt;</span>one-of-the-printed-ticket-ids<span class="pl-k">&gt;</span></pre></div>
 <p>The demo has no GitHub origin, so its target says <code>pr: "none"</code>: the run ends after
-<code>commit</code>, prints the branch, and opens no PR.</p>
+<code>commit</code>, prints the branch, and opens no PR. Without a PR nothing moves the ticket
+on: it stays <code>in-progress</code>, and a re-run is refused. Merge or drop the branch
+yourself, then set the ticket's <code>status:</code> by hand.</p>
 <div class="markdown-heading"><h2 class="heading-element" id="quickstart-on-your-own-repo">Quickstart on your own repo</h2><a id="user-content-quickstart-on-your-own-repo" class="anchor" aria-label="Permalink: Quickstart on your own repo" href="#quickstart-on-your-own-repo"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>Before you start</strong>, your repo needs:</p>
 <ul>
@@ -408,7 +229,9 @@ TARGET=adw-demo just run <span class="pl-k">&lt;</span>one-of-the-printed-ticket
 and open its PR</li>
 </ul>
 <p><strong>1. Write a target</strong> at <code>targets/my-repo.json</code>, or let <code>bun src/cli.ts init /path/to/my-repo</code> detect the repo and write a validated one. A target lives in
-<em>this</em> repo, never in the repo it configures. Its <code>name</code> must equal the file stem.</p>
+<em>this</em> repo, not in the repo it configures. The one exception is opt-in:
+<code>repoLocal: true</code> also reads an <code>adw.json</code> from the target repo, and the
+factory-side keys win. Its <code>name</code> must equal the file stem.</p>
 <div class="highlight highlight-source-json"><pre>{
   <span class="pl-ent">"name"</span>: <span class="pl-s"><span class="pl-pds">"</span>my-repo<span class="pl-pds">"</span></span>,
   <span class="pl-ent">"repo"</span>: <span class="pl-s"><span class="pl-pds">"</span>/absolute/path/to/my-repo<span class="pl-pds">"</span></span>,
@@ -454,6 +277,7 @@ TARGET=my-repo just run demo-01-slugify-trims-whitespace-3f9a1c</pre></div>
 every gate goes green it pushes <code>adw/&lt;id&gt;</code> and opens a PR. Exit <code>0</code> = green,
 <code>1</code> = blocked, <code>2</code> = refused before anything was spent.</p>
 <p><strong>Then watch it:</strong></p>
+<p>What the board looks like is in <a href="#the-board-adw-web">The board: <code>adw web</code></a>.</p>
 <div class="highlight highlight-source-shell"><pre>just web                             <span class="pl-c"><span class="pl-c">#</span> the live board (prints a tokenised 127.0.0.1 URL)</span>
 just runs <span class="pl-k">|</span> head                     <span class="pl-c"><span class="pl-c">#</span> newest first: a run id is &lt;ticketId&gt;-&lt;epochMs&gt;</span>
 just journal <span class="pl-k">&lt;</span>run-id<span class="pl-k">&gt;</span>                <span class="pl-c"><span class="pl-c">#</span> or the terminal: the node walk</span>
@@ -461,251 +285,7 @@ just fails   <span class="pl-k">&lt;</span>run-id<span class="pl-k">&gt;</span> 
 <hr>
 <div class="markdown-heading"><h2 class="heading-element" id="the-three-lanes">The three lanes</h2><a id="user-content-the-three-lanes" class="anchor" aria-label="Permalink: The three lanes" href="#the-three-lanes"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p align="center">
-  <svg role="img" aria-label="Three lane rows sharing an identical dispatch, provision and baseline head and an identical gates-then-review-commit-rebase-push-open-pr tail; chore has one build agent, feat has plan, a deterministic review-plan with one revise, deterministic plan-edits, build and test, and bug has plan, review-plan, build-test-only, red-check with a bounded revise loop, and a fresh-session build-fix" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 704" style="width:100%;max-width:880px;height:auto" font-family="Inter, system-ui, sans-serif">
-  <defs>
-    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
-    </marker>
-    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
-    </marker>
-    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
-    </marker>
-    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
-    </marker>
-    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
-    </marker>
-    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
-    </marker>
-    <style><![CDATA[
-      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
-      .sub   { font-size: 15px; fill: #E2E8F0; }
-      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
-      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
-      .powner{ font-size: 12px; }
-      .pill  { font-size: 12px; fill: #F1F5F9; }
-      .dbl   { font-size: 14px; fill: #FFFFFF; }
-      .cap   { font-size: 13px; fill: #E2E8F0; }
-      .lg    { font-size: 13px; fill: #F1F5F9; }
-      .tiny  { font-size: 11px; fill: #E2E8F0; }
-
-      /* Entrance choreography. Every element starts hidden and settles into its
-         final state with `forwards`, so the last frame IS the readable diagram.
-         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
-         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
-         block below is the fallback: it forces the settled state for anyone who
-         asks for less motion, and for any renderer that would not animate. */
-      .blk   { opacity: 0; transform: translateY(10px);
-               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
-      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
-      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
-               animation: draw 0.85s ease forwards; }
-      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
-               transform-origin: center;
-               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
-      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
-      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
-      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
-      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
-      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
-      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
-      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
-      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
-
-      @keyframes f      { to { opacity: 1; } }
-      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
-      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
-      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
-      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
-      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
-
-      @media (prefers-reduced-motion: reduce) {
-        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
-      }
-    ]]></style>
-  </defs>
-
-  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">Three lanes. A switch on <tspan class='mono'>type:</tspan>. No router agent.</text>
-  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">src/pipeline/lanes/{chore,feat,bug}.ts &#8212; the nodes: arrays are the authority</text>
-  <text filter="url(#tss)" class="tiny mono" x="192" y="126" text-anchor="middle" fill="#94A3B8">identical head</text>
-  <text filter="url(#tss)" class="tiny mono" x="1010" y="126" text-anchor="middle" fill="#94A3B8">identical tail</text>
-  <g class="blk a1">
-    <rect x="30" y="142" width="100" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="80" y="182" text-anchor="middle">chore</text>
-  <text filter="url(#tss)" class="powner mono" x="80" y="202" text-anchor="middle" fill="#34D399">lane</text>
-  </g>
-  <g class="blk a1">
-    <rect x="140" y="142" width="104" height="80" rx="11" fill="#0F172A" stroke="#475569" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="192" y="167" text-anchor="middle">dispatch</text>
-  <text filter="url(#tss)" class="psm" x="192" y="186" text-anchor="middle">provision</text>
-  <text filter="url(#tss)" class="psm" x="192" y="205" text-anchor="middle">baseline</text>
-  </g>
-  <g class="blk a2">
-    <rect x="262" y="142" width="150" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="337" y="178" text-anchor="middle">build</text>
-  <text filter="url(#tss)" class="powner mono" x="337" y="198" text-anchor="middle" fill="#38BDF8">agent</text>
-  </g>
-  <g class="blk a3">
-    <rect x="820" y="142" width="110" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="875" y="178" text-anchor="middle">gates</text>
-  <text filter="url(#tss)" class="powner mono" x="875" y="198" text-anchor="middle" fill="#FBBF24">repair &#8804;3</text>
-  </g>
-  <g class="blk a3">
-    <rect x="944" y="142" width="196" height="80" rx="11" fill="#0F172A" stroke="#475569" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="1042" y="169" text-anchor="middle">review &#183; commit</text>
-  <text filter="url(#tss)" class="psm" x="1042" y="188" text-anchor="middle">rebase &#183; push</text>
-  <text filter="url(#tss)" class="psm" x="1042" y="207" text-anchor="middle">open-pr</text>
-  </g>
-  <g class="fade a4">
-  <text filter="url(#tss)" class="cap mono" x="262" y="244" fill="#E2E8F0">mechanical work, no judgment &#8212; one agent stage</text>
-  </g>
-  <line class="ln a1" x1="130" y1="182" x2="140" y2="182" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a1" x1="244" y1="182" x2="262" y2="182" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="fade a1" x1="412" y1="182" x2="820" y2="182" stroke="#334155" stroke-width="3" stroke-dasharray="5 8" stroke-linecap="round"/>
-  <line class="ln a1" x1="930" y1="182" x2="944" y2="182" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <g class="blk a5">
-    <rect x="30" y="302" width="100" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="80" y="342" text-anchor="middle">feat</text>
-  <text filter="url(#tss)" class="powner mono" x="80" y="362" text-anchor="middle" fill="#38BDF8">lane</text>
-  </g>
-  <g class="blk a5">
-    <rect x="140" y="302" width="104" height="80" rx="11" fill="#0F172A" stroke="#475569" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="192" y="327" text-anchor="middle">dispatch</text>
-  <text filter="url(#tss)" class="psm" x="192" y="346" text-anchor="middle">provision</text>
-  <text filter="url(#tss)" class="psm" x="192" y="365" text-anchor="middle">baseline</text>
-  </g>
-  <g class="blk a6">
-    <rect x="262" y="302" width="76" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="300" y="338" text-anchor="middle">plan</text>
-  <text filter="url(#tss)" class="powner mono" x="300" y="358" text-anchor="middle" fill="#38BDF8">agent</text>
-  </g>
-  <g class="blk a7">
-    <rect x="348" y="302" width="112" height="80" rx="11" fill="#0F172A" stroke="#FBBF24" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="404" y="338" text-anchor="middle">review-plan</text>
-  <text filter="url(#tss)" class="powner mono" x="404" y="358" text-anchor="middle" fill="#FBBF24">revise &#8804;1</text>
-  </g>
-  <g class="blk a7">
-    <rect x="470" y="302" width="104" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="522" y="338" text-anchor="middle">plan-edits</text>
-  <text filter="url(#tss)" class="powner mono" x="522" y="358" text-anchor="middle" fill="#34D399">deterministic</text>
-  </g>
-  <g class="blk a7">
-    <rect x="584" y="302" width="100" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="634" y="338" text-anchor="middle">build</text>
-  <text filter="url(#tss)" class="powner mono" x="634" y="358" text-anchor="middle" fill="#38BDF8">agent</text>
-  </g>
-  <g class="blk a7">
-    <rect x="694" y="302" width="100" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="744" y="338" text-anchor="middle">test</text>
-  <text filter="url(#tss)" class="powner mono" x="744" y="358" text-anchor="middle" fill="#38BDF8">agent</text>
-  </g>
-  <g class="blk a7">
-    <rect x="820" y="302" width="110" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="875" y="338" text-anchor="middle">gates</text>
-  <text filter="url(#tss)" class="powner mono" x="875" y="358" text-anchor="middle" fill="#FBBF24">repair &#8804;3</text>
-  </g>
-  <g class="blk a7">
-    <rect x="944" y="302" width="196" height="80" rx="11" fill="#0F172A" stroke="#475569" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="1042" y="329" text-anchor="middle">review &#183; commit</text>
-  <text filter="url(#tss)" class="psm" x="1042" y="348" text-anchor="middle">rebase &#183; push</text>
-  <text filter="url(#tss)" class="psm" x="1042" y="367" text-anchor="middle">open-pr</text>
-  </g>
-  <g class="fade a8">
-  <text filter="url(#tss)" class="cap mono" x="262" y="404" fill="#E2E8F0">planner-led: plan, plan checked against every R-line, deterministic plan edits, tests-first build, coverage</text>
-  </g>
-  <line class="ln a5" x1="130" y1="342" x2="140" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a5" x1="244" y1="342" x2="262" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a5" x1="338" y1="342" x2="348" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a5" x1="460" y1="342" x2="470" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a5" x1="574" y1="342" x2="584" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a5" x1="684" y1="342" x2="694" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a5" x1="794" y1="342" x2="820" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a5" x1="930" y1="342" x2="944" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <g class="blk a9">
-    <rect x="30" y="462" width="100" height="80" rx="11" fill="#0F172A" stroke="#F87171" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="80" y="502" text-anchor="middle">bug</text>
-  <text filter="url(#tss)" class="powner mono" x="80" y="522" text-anchor="middle" fill="#F87171">lane</text>
-  </g>
-  <g class="blk a9">
-    <rect x="140" y="462" width="104" height="80" rx="11" fill="#0F172A" stroke="#475569" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="192" y="487" text-anchor="middle">dispatch</text>
-  <text filter="url(#tss)" class="psm" x="192" y="506" text-anchor="middle">provision</text>
-  <text filter="url(#tss)" class="psm" x="192" y="525" text-anchor="middle">baseline</text>
-  </g>
-  <g class="blk a10">
-    <rect x="262" y="462" width="62" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="293" y="498" text-anchor="middle">plan</text>
-  <text filter="url(#tss)" class="powner mono" x="293" y="518" text-anchor="middle" fill="#38BDF8">agent</text>
-  </g>
-  <g class="blk a11">
-    <rect x="334" y="462" width="104" height="80" rx="11" fill="#0F172A" stroke="#FBBF24" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="386" y="498" text-anchor="middle">review-plan</text>
-  <text filter="url(#tss)" class="powner mono" x="386" y="518" text-anchor="middle" fill="#FBBF24">revise &#8804;1</text>
-  </g>
-  <g class="blk a11">
-    <rect x="448" y="462" width="132" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="514" y="498" text-anchor="middle">build-test-only</text>
-  <text filter="url(#tss)" class="powner mono" x="514" y="518" text-anchor="middle" fill="#38BDF8">agent</text>
-  </g>
-  <g class="blk a11">
-    <rect x="590" y="462" width="96" height="80" rx="11" fill="#0F172A" stroke="#FBBF24" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="638" y="498" text-anchor="middle">red-check</text>
-  <text filter="url(#tss)" class="powner mono" x="638" y="518" text-anchor="middle" fill="#FBBF24">revise &#8804;2</text>
-  </g>
-  <g class="blk a11">
-    <rect x="696" y="462" width="110" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="751" y="498" text-anchor="middle">build-fix</text>
-  <text filter="url(#tss)" class="powner mono" x="751" y="518" text-anchor="middle" fill="#38BDF8">fresh session</text>
-  </g>
-  <g class="blk a11">
-    <rect x="820" y="462" width="110" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="875" y="498" text-anchor="middle">gates</text>
-  <text filter="url(#tss)" class="powner mono" x="875" y="518" text-anchor="middle" fill="#FBBF24">repair &#8804;3</text>
-  </g>
-  <g class="blk a11">
-    <rect x="944" y="462" width="196" height="80" rx="11" fill="#0F172A" stroke="#475569" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="1042" y="489" text-anchor="middle">review &#183; commit</text>
-  <text filter="url(#tss)" class="psm" x="1042" y="508" text-anchor="middle">rebase &#183; push</text>
-  <text filter="url(#tss)" class="psm" x="1042" y="527" text-anchor="middle">open-pr</text>
-  </g>
-  <g class="fade a12">
-  <text filter="url(#tss)" class="cap mono" x="262" y="564" fill="#E2E8F0">machine-enforced red-first &#8212; the rigor showcase</text>
-  </g>
-  <line class="ln a9" x1="130" y1="502" x2="140" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a9" x1="244" y1="502" x2="262" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a9" x1="324" y1="502" x2="334" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a9" x1="438" y1="502" x2="448" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a9" x1="580" y1="502" x2="590" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a9" x1="686" y1="502" x2="696" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a9" x1="806" y1="502" x2="820" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a9" x1="930" y1="502" x2="944" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <g class="fade a14">
-    <rect x="30" y="590" width="1110" height="90" rx="10" fill="#0F172A" stroke="#334155" stroke-width="2"/>
-  <text filter="url(#tss)" class="cap mono" x="50" y="616">every agent stage is a FRESH session, preceded by a deterministic assemble node that renders its prompt.</text>
-  <text filter="url(#tss)" class="cap mono" x="50" y="640">no session crosses a stage: agents hand off files in .adw/artifacts/, code hands its verdicts to the next prompt.</text>
-  <text filter="url(#tss)" class="cap mono" x="50" y="664">feat and bug: at the review cap, the reviewer can send the ticket back to plan once (rethink).</text>
-  </g>
-</svg>
-
+  <a target="_blank" rel="noopener noreferrer" href="images/01_three_lanes.svg"><img src="images/01_three_lanes.svg" alt="Three lane rows sharing an identical dispatch, provision and baseline head and an identical gates-then-review-commit-rebase-push-open-pr tail; chore has one build agent, feat has plan, a deterministic review-plan with one revise, deterministic plan-edits, build and test, and bug has plan, review-plan, build-test-only, red-check with a bounded revise loop, and a fresh-session build-fix" width="880" style="max-width: 100%;"></a>
 </p>
 <p>A lane is an ordered list of nodes, and the ticket's <code>type:</code> field picks it.</p>
 <table>
@@ -742,8 +322,9 @@ just fails   <span class="pl-k">&lt;</span>run-id<span class="pl-k">&gt;</span> 
 <strong>The head:</strong> <code>dispatch</code> → <code>provision</code> → <code>baseline</code> → <code>trace-audit</code> → <code>baseline-green-check</code>.
 <ul>
 <li>
-<code>baseline</code> runs the gates on the untouched base, cached per base sha, so a red
-base is detected <strong>before</strong> an agent spends a token.</li>
+<code>baseline</code> measures the untouched base, so a red base is detected <strong>before</strong> an
+agent spends a token. It reads CI's verdict for that sha first; with none, it
+runs the gates itself and caches the result per base sha.</li>
 <li>A red the factory can name (known failing tests) is <strong>inherited</strong>: the run goes
 on, every agent prompt is told, and push refuses only failures the run
 introduced. An unexplained red base stops the run.</li>
@@ -774,8 +355,14 @@ deterministic check that the plan covers every <code>R&lt;n&gt;</code> line. A m
 preceded by a deterministic <code>assemble-*</code> node that renders its prompt from
 committed markdown and the previous stage's artifact. A missing or empty
 artifact fails that node before any token is spent.</li>
-<li>The loop agents (<code>repair</code>, the reviewers, <code>review-fix</code>, <code>revise-test-only</code>,
-<code>rebase-resolve</code>) render their own prompts from the same committed templates.</li>
+<li>
+<code>repair</code>, the reviewers and <code>review-fix</code> render their own prompts from the
+committed templates. <code>revise-plan</code>, <code>revise-test-only</code>, <code>rebase-resolve</code> and
+<code>ci-repair</code> use short prompts built in code, beside their nodes.</li>
+<li>Every agent stage ends its report with a typed <code>adw-report</code> block that code
+reads. An agent that says it never started defers the run; missing
+dependencies block it as <code>provision-failed</code>; an unreadable block gets one
+re-ask on a fresh, cheap session.</li>
 </ul>
 </li>
 </ul>
@@ -788,173 +375,7 @@ requirements as <em>not done</em> fails instead of advancing to the gates.</p>
 <hr>
 <div class="markdown-heading"><h2 class="heading-element" id="the-bug-lane-the-rigor-showcase">The bug lane: the rigor showcase</h2><a id="user-content-the-bug-lane-the-rigor-showcase" class="anchor" aria-label="Permalink: The bug lane: the rigor showcase" href="#the-bug-lane-the-rigor-showcase"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p align="center">
-  <svg role="img" aria-label="The bug lane: baseline-green-check, plan, review-plan, build-test-only, then a highlighted red-check node that either routes to a bounded revise-test-only loop or forwards a clean red to build-fix, a fresh session fed plan.md and build-test-only.md as files and the red-check verdict through code, then gates and the shared tail" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 630" style="width:100%;max-width:880px;height:auto" font-family="Inter, system-ui, sans-serif">
-  <defs>
-    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
-    </marker>
-    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
-    </marker>
-    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
-    </marker>
-    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
-    </marker>
-    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
-    </marker>
-    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
-    </marker>
-    <style><![CDATA[
-      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
-      .sub   { font-size: 15px; fill: #E2E8F0; }
-      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
-      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
-      .powner{ font-size: 12px; }
-      .pill  { font-size: 12px; fill: #F1F5F9; }
-      .dbl   { font-size: 14px; fill: #FFFFFF; }
-      .cap   { font-size: 13px; fill: #E2E8F0; }
-      .lg    { font-size: 13px; fill: #F1F5F9; }
-      .tiny  { font-size: 11px; fill: #E2E8F0; }
-
-      /* Entrance choreography. Every element starts hidden and settles into its
-         final state with `forwards`, so the last frame IS the readable diagram.
-         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
-         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
-         block below is the fallback: it forces the settled state for anyone who
-         asks for less motion, and for any renderer that would not animate. */
-      .blk   { opacity: 0; transform: translateY(10px);
-               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
-      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
-      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
-               animation: draw 0.85s ease forwards; }
-      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
-               transform-origin: center;
-               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
-      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
-      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
-      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
-      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
-      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
-      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
-      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
-      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
-
-      @keyframes f      { to { opacity: 1; } }
-      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
-      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
-      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
-      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
-      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
-
-      @media (prefers-reduced-motion: reduce) {
-        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
-      }
-    ]]></style>
-  </defs>
-
-  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">The machine watched the test go red.</text>
-  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">src/pipeline/lanes/bug.ts &#8212; two-phase, machine-enforced red-first</text>
-  <line class="ln a05" x1="164" y1="330" x2="178" y2="330" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a05" x1="278" y1="330" x2="292" y2="330" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a05" x1="404" y1="330" x2="418" y2="330" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a05" x1="564" y1="330" x2="578" y2="330" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a05" x1="714" y1="330" x2="728" y2="330" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a05" x1="856" y1="330" x2="870" y2="330" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a05" x1="974" y1="330" x2="988" y2="330" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <g class="blk a1">
-    <rect x="40" y="286" width="124" height="88" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="102" y="316" text-anchor="middle">baseline</text>
-  <text filter="url(#tss)" class="powner mono" x="102" y="336" text-anchor="middle" fill="#34D399">green-check</text>
-  <text filter="url(#tss)" class="tiny mono" x="102" y="358" text-anchor="middle">unknown red: stop</text>
-  </g>
-  <g class="blk a2">
-    <rect x="178" y="286" width="100" height="88" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="228" y="316" text-anchor="middle">plan</text>
-  <text filter="url(#tss)" class="powner mono" x="228" y="336" text-anchor="middle" fill="#38BDF8">agent</text>
-  <text filter="url(#tss)" class="tiny mono" x="228" y="358" text-anchor="middle">repro strategy</text>
-  </g>
-  <g class="blk a2">
-    <rect x="292" y="286" width="112" height="88" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="348" y="316" text-anchor="middle">review-plan</text>
-  <text filter="url(#tss)" class="powner mono" x="348" y="336" text-anchor="middle" fill="#34D399">deterministic</text>
-  <text filter="url(#tss)" class="tiny mono" x="348" y="358" text-anchor="middle">R-line covered?</text>
-  </g>
-  <g class="blk a3">
-    <rect x="418" y="286" width="146" height="88" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="491" y="316" text-anchor="middle">build-test-only</text>
-  <text filter="url(#tss)" class="powner mono" x="491" y="336" text-anchor="middle" fill="#38BDF8">agent</text>
-  <text filter="url(#tss)" class="tiny mono" x="491" y="358" text-anchor="middle">write ONLY a red test</text>
-  </g>
-  <g class="pop a5">
-    <g class="pulsew">    <rect x="578" y="286" width="136" height="88" rx="11" fill="#0F172A" stroke="#F87171" stroke-width="2"/></g>
-  <text filter="url(#tss)" class="psm" x="646" y="316" text-anchor="middle">red-check</text>
-  <text filter="url(#tss)" class="powner mono" x="646" y="336" text-anchor="middle" fill="#F87171">deterministic</text>
-  <text filter="url(#tss)" class="tiny mono" x="646" y="358" text-anchor="middle">run it &#183; classify it</text>
-  </g>
-  <g class="blk a8">
-    <rect x="728" y="286" width="128" height="88" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="792" y="316" text-anchor="middle">build-fix</text>
-  <text filter="url(#tss)" class="powner mono" x="792" y="336" text-anchor="middle" fill="#38BDF8">agent &#183; fresh</text>
-  <text filter="url(#tss)" class="tiny mono" x="792" y="358" text-anchor="middle">the minimal fix</text>
-  </g>
-  <g class="blk a9">
-    <rect x="870" y="286" width="104" height="88" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="922" y="316" text-anchor="middle">gates</text>
-  <text filter="url(#tss)" class="powner mono" x="922" y="336" text-anchor="middle" fill="#34D399">deterministic</text>
-  <text filter="url(#tss)" class="tiny mono" x="922" y="358" text-anchor="middle">repair &#8804;3</text>
-  </g>
-  <g class="blk a10">
-    <rect x="988" y="286" width="152" height="88" rx="11" fill="#0F172A" stroke="#475569" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="1064" y="316" text-anchor="middle">review &#183; rebase</text>
-  <text filter="url(#tss)" class="powner mono" x="1064" y="336" text-anchor="middle" fill="#E2E8F0">open-pr</text>
-  <text filter="url(#tss)" class="tiny mono" x="1064" y="358" text-anchor="middle">the shared tail</text>
-  </g>
-  <g class="fade a11">
-    <path d="M491,282 C491,160 792,160 792,282" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ac)"/>
-  <text filter="url(#tss)" class="cap mono" x="641" y="140" text-anchor="middle" fill="#38BDF8">the handoff is FILES and CODE, never a session</text>
-  <text filter="url(#tss)" class="tiny mono" x="641" y="162" text-anchor="middle">plan.md &#183; build-test-only.md (files) &#183; the red-check verdict (code)</text>
-  </g>
-  <g class="fade a7">
-  <text filter="url(#tss)" class="tiny mono" x="721" y="270" text-anchor="middle" fill="#34D399">clean red</text>
-  </g>
-  <g class="blk a6">
-    <path d="M602,378 L602,436" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#am)"/>
-  <text filter="url(#tss)" class="tiny mono" x="506" y="412" text-anchor="middle" fill="#FBBF24">not a clean red</text>
-    <rect x="548" y="440" width="200" height="64" rx="11" fill="#0F172A" stroke="#FBBF24" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="648" y="466" text-anchor="middle">revise-test-only</text>
-  <text filter="url(#tss)" class="powner mono" x="648" y="488" text-anchor="middle" fill="#FBBF24">agent &#183; repair-shaped</text>
-    <path d="M692,436 L692,380" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#am)"/>
-  <text filter="url(#tss)" class="cap mono" x="772" y="462" fill="#FBBF24">&#8804; 2 rounds, then blocked</text>
-  <text filter="url(#tss)" class="tiny mono" x="772" y="482">fed the classifier&#8217;s reason, and it</text>
-  <text filter="url(#tss)" class="tiny mono" x="772" y="500">overwrites build-test-only.md</text>
-  <text filter="url(#tss)" class="tiny mono" x="772" y="518">build-fix can send back a test it cannot pass</text>
-  </g>
-  <g class="fade a13">
-    <rect x="40" y="538" width="1100" height="66" rx="10" fill="#0F172A" stroke="#334155" stroke-width="2"/>
-  <text filter="url(#tss)" class="cap mono" x="60" y="564">A bug fix ships with a regression test that a deterministic node watched fail before the fix existed.</text>
-  <text filter="url(#tss)" class="cap mono" x="60" y="588">baseline-green-check runs BEFORE the plan agent, for free: an unexplained red base stops; a named red is inherited.</text>
-  </g>
-</svg>
-
+  <a target="_blank" rel="noopener noreferrer" href="images/02_red_first.svg"><img src="images/02_red_first.svg" alt="The bug lane: baseline-green-check, plan, review-plan, build-test-only, then a highlighted red-check node that either routes to a bounded revise-test-only loop or forwards a clean red to build-fix, a fresh session fed plan.md and build-test-only.md as files and the red-check verdict through code, then gates and the shared tail" width="880" style="max-width: 100%;"></a>
 </p>
 <p>A bug fix ships with a regression test that <strong>a deterministic node watched fail
 before the fix existed</strong>. It is not enough for the agent to claim the test went
@@ -986,10 +407,15 @@ the minimal fix.
 <ul>
 <li>If its report lists the ticket's requirement as <em>not done</em>, the node fails
 instead of advancing to the gates.</li>
-<li>If it reports that the red test itself cannot pass, the work goes back once
-through <code>revise-test-only</code> and <code>red-check</code>, inside the same 2-round bound.</li>
+<li>If it reports that the red test itself cannot pass, the work goes back
+through <code>revise-test-only</code> and <code>red-check</code>. That return trip spends
+<code>build-fix</code>'s own retry budget (2), not <code>red-check</code>'s.</li>
 </ul>
 </li>
+<li>Two exits skip the clean red. A ticket with <code>fixesBase</code> uses the base's
+existing red as its evidence. A passing test that no behavioral gate could have
+shown failing is a target-config gap, not the agent's: the run stops at once as
+<code>red-unobservable</code>, with no revise round.</li>
 </ol>
 <p>Before dispatch, the lane refuses a target that lacks a behavioral gate (one named
 <code>test</code>, or marked <code>behavioral: true</code>) or at least one well-formedness gate beside
@@ -997,186 +423,7 @@ it, because its central claim would be unverifiable there.</p>
 <hr>
 <div class="markdown-heading"><h2 class="heading-element" id="the-shared-tail-review-and-rebase">The shared tail: review and rebase</h2><a id="user-content-the-shared-tail-review-and-rebase" class="anchor" aria-label="Permalink: The shared tail: review and rebase" href="#the-shared-tail-review-and-rebase"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p align="center">
-  <svg role="img" aria-label="The shared lane tail: gates with a bounded repair loop, review-standards with security and lens finders, review-spec with a bounded review-fix loop, commit, rebase-onto-base with a one-session rebase-resolve agent on conflict, gates-rebased, review-delta re-reviewing a resolve, and push plus open-pr; a failed resolve or a twice-red re-gate parks the PR as a draft labelled adw:needs-rebase, and an exhausted review opens it as a draft labelled adw:review-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" style="width:100%;max-width:880px;height:auto" font-family="Inter, system-ui, sans-serif">
-  <defs>
-    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
-    </marker>
-    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
-    </marker>
-    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
-    </marker>
-    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
-    </marker>
-    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
-    </marker>
-    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
-    </marker>
-    <style><![CDATA[
-      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
-      .sub   { font-size: 15px; fill: #E2E8F0; }
-      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
-      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
-      .powner{ font-size: 12px; }
-      .pill  { font-size: 12px; fill: #F1F5F9; }
-      .dbl   { font-size: 14px; fill: #FFFFFF; }
-      .cap   { font-size: 13px; fill: #E2E8F0; }
-      .lg    { font-size: 13px; fill: #F1F5F9; }
-      .tiny  { font-size: 11px; fill: #E2E8F0; }
-
-      /* Entrance choreography. Every element starts hidden and settles into its
-         final state with `forwards`, so the last frame IS the readable diagram.
-         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
-         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
-         block below is the fallback: it forces the settled state for anyone who
-         asks for less motion, and for any renderer that would not animate. */
-      .blk   { opacity: 0; transform: translateY(10px);
-               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
-      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
-      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
-               animation: draw 0.85s ease forwards; }
-      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
-               transform-origin: center;
-               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
-      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
-      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
-      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
-      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
-      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
-      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
-      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
-      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
-
-      @keyframes f      { to { opacity: 1; } }
-      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
-      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
-      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
-      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
-      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
-
-      @media (prefers-reduced-motion: reduce) {
-        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
-      }
-    ]]></style>
-  </defs>
-
-  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">Green gates are not the end. The tail is shared.</text>
-  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">makeLaneTail &#8212; src/pipeline/lanes/shared.ts, the same nodes in all three lanes</text>
-  <line class="ln a05" x1="144" y1="214" x2="152" y2="214" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a05" x1="302" y1="214" x2="310" y2="214" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a05" x1="448" y1="214" x2="456" y2="214" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a05" x1="578" y1="214" x2="586" y2="214" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a05" x1="734" y1="214" x2="742" y2="214" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a05" x1="878" y1="214" x2="886" y2="214" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <line class="ln a05" x1="1006" y1="214" x2="1014" y2="214" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <g class="blk a1">
-    <rect x="40" y="170" width="104" height="88" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="92" y="200" text-anchor="middle">gates</text>
-  <text filter="url(#tss)" class="powner mono" x="92" y="220" text-anchor="middle" fill="#34D399">deterministic</text>
-  <text filter="url(#tss)" class="tiny mono" x="92" y="242" text-anchor="middle">target cmds</text>
-  </g>
-  <g class="blk a2">
-    <rect x="152" y="170" width="150" height="88" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="227" y="200" text-anchor="middle">review-standards</text>
-  <text filter="url(#tss)" class="powner mono" x="227" y="220" text-anchor="middle" fill="#38BDF8">agent &#183; read-only</text>
-  <text filter="url(#tss)" class="tiny mono" x="227" y="242" text-anchor="middle">+ security &#183; lenses</text>
-  </g>
-  <g class="blk a3">
-    <g class="pulse">    <rect x="310" y="170" width="138" height="88" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/></g>
-  <text filter="url(#tss)" class="psm" x="379" y="200" text-anchor="middle">review-spec</text>
-  <text filter="url(#tss)" class="powner mono" x="379" y="220" text-anchor="middle" fill="#38BDF8">agent &#183; read-only</text>
-  <text filter="url(#tss)" class="tiny mono" x="379" y="242" text-anchor="middle">hard finding: fix</text>
-  </g>
-  <g class="blk a4">
-    <rect x="456" y="170" width="122" height="88" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="517" y="200" text-anchor="middle">commit</text>
-  <text filter="url(#tss)" class="powner mono" x="517" y="220" text-anchor="middle" fill="#34D399">deterministic</text>
-  <text filter="url(#tss)" class="tiny mono" x="517" y="242" text-anchor="middle">factory owns .git</text>
-  </g>
-  <g class="blk a5">
-    <rect x="586" y="170" width="148" height="88" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="660" y="200" text-anchor="middle">rebase-onto-base</text>
-  <text filter="url(#tss)" class="powner mono" x="660" y="220" text-anchor="middle" fill="#34D399">deterministic</text>
-  <text filter="url(#tss)" class="tiny mono" x="660" y="242" text-anchor="middle">only if base moved</text>
-  </g>
-  <g class="blk a6">
-    <rect x="742" y="170" width="136" height="88" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="810" y="200" text-anchor="middle">gates-rebased</text>
-  <text filter="url(#tss)" class="powner mono" x="810" y="220" text-anchor="middle" fill="#34D399">deterministic</text>
-  <text filter="url(#tss)" class="tiny mono" x="810" y="242" text-anchor="middle">re-run once if red</text>
-  </g>
-  <g class="blk a6">
-    <rect x="886" y="170" width="120" height="88" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="946" y="200" text-anchor="middle">review-delta</text>
-  <text filter="url(#tss)" class="powner mono" x="946" y="220" text-anchor="middle" fill="#38BDF8">agent</text>
-  <text filter="url(#tss)" class="tiny mono" x="946" y="242" text-anchor="middle">after a resolve</text>
-  </g>
-  <g class="blk a7">
-    <rect x="1014" y="170" width="126" height="88" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="1077" y="200" text-anchor="middle">push &#183; open-pr</text>
-  <text filter="url(#tss)" class="powner mono" x="1077" y="220" text-anchor="middle" fill="#34D399">deterministic</text>
-  <text filter="url(#tss)" class="tiny mono" x="1077" y="242" text-anchor="middle">ready, or draft</text>
-  </g>
-  <g class="blk a8">
-    <path d="M70,262 L70,316" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
-    <path d="M114,316 L114,262" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
-    <rect x="40" y="320" width="104" height="84" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="92" y="350" text-anchor="middle">repair</text>
-  <text filter="url(#tss)" class="powner mono" x="92" y="370" text-anchor="middle" fill="#FBBF24">agent &#183; &#8804;3</text>
-  <text filter="url(#tss)" class="tiny mono" x="92" y="392" text-anchor="middle">fed gate output</text>
-  </g>
-  <g class="blk a9">
-    <path d="M357,262 L357,316" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
-    <path d="M401,316 L401,262" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
-    <rect x="310" y="320" width="138" height="84" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="379" y="350" text-anchor="middle">review-fix</text>
-  <text filter="url(#tss)" class="powner mono" x="379" y="370" text-anchor="middle" fill="#FBBF24">agent &#183; &#8804;2</text>
-  <text filter="url(#tss)" class="tiny mono" x="379" y="392" text-anchor="middle">then gates + review</text>
-  </g>
-  <g class="blk a10">
-    <path d="M638,262 L638,316" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
-    <path d="M682,316 L682,262" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
-    <rect x="586" y="320" width="148" height="84" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="660" y="350" text-anchor="middle">rebase-resolve</text>
-  <text filter="url(#tss)" class="powner mono" x="660" y="370" text-anchor="middle" fill="#FBBF24">agent &#183; 1 session</text>
-  <text filter="url(#tss)" class="tiny mono" x="660" y="392" text-anchor="middle">a conflict only</text>
-  </g>
-  <g class="fade a11">
-    <path d="M734,362 L1077,362 L1077,262" fill="none" stroke="#F87171" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar)"/>
-    <path d="M810,262 L810,362" fill="none" stroke="#F87171" stroke-width="1.6" stroke-dasharray="5 4"/>
-  <text filter="url(#tss)" class="tiny mono" x="930" y="386" text-anchor="middle" fill="#F87171">cannot resolve, or red twice:</text>
-  <text filter="url(#tss)" class="tiny mono" x="930" y="404" text-anchor="middle">park as a draft PR + adw:needs-rebase</text>
-  </g>
-  <g class="fade a13">
-    <rect x="40" y="440" width="1100" height="150" rx="10" fill="#0F172A" stroke="#334155" stroke-width="2"/>
-  <text filter="url(#tss)" class="cap mono" x="60" y="468">review: read-only agents &#8212; standards and spec, plus security on risky paths and logic / contracts / state lenses on deep diffs.</text>
-  <text filter="url(#tss)" class="cap mono" x="60" y="492">only a hard finding opens review-fix. exhausted: a draft PR labelled adw:review-open; feat and bug may rewind to plan once.</text>
-  <text filter="url(#tss)" class="cap mono" x="60" y="516">a ticket opts out with review: false. after a conflict resolve, review-delta re-reviews the edits (adw:review-stale).</text>
-  <text filter="url(#tss)" class="tiny mono" x="60" y="548">also in the tail: trace (shadow, feeds review) after gates &#183; strip-tags before commit &#183; review-depth / stamp before push &#183; pr-preview after open-pr.</text>
-  <text filter="url(#tss)" class="tiny mono" x="60" y="570">push runs on a green gate result, or on reds inherited from the base (adw:base-red). the factory never merges its own PR.</text>
-  </g>
-</svg>
-
+  <a target="_blank" rel="noopener noreferrer" href="images/06_shared_tail.svg"><img src="images/06_shared_tail.svg" alt="The shared lane tail: gates with a bounded repair loop, review-standards with security and lens finders, review-spec with a bounded review-fix loop, commit, rebase-onto-base with a one-session rebase-resolve agent on conflict, gates-rebased, review-delta re-reviewing a resolve, and push plus open-pr; a failed resolve or a twice-red re-gate parks the PR as a draft labelled adw:needs-rebase, and an exhausted review opens it as a draft labelled adw:review-open" width="880" style="max-width: 100%;"></a>
 </p>
 <p>Green gates are necessary, not sufficient. After them, every lane runs the same
 tail (<code>makeLaneTail</code> in <code>shared.ts</code>):</p>
@@ -1203,14 +450,21 @@ against the ticket.</li>
 <code>review-security</code> joins when the diff touches risky paths (workflows, auth,
 secrets, lockfiles, the factory's own guards). Logic, contracts and state
 lens finders join on a deep diff (risky paths, or more than 400 changed lines).
-A verifier checks each routed finding, and refuted findings are dropped.</li>
+A verifier checks up to 6 routed findings per round and drops the refuted
+ones; any beyond 6 route unverified (journaled <code>capped</code>).</li>
 <li>Only a <em>hard</em> finding (hard standards, wrong or missing spec) sends the work
-to <code>review-fix</code> (≤2 rounds), which re-runs gates and then the review.</li>
+to <code>review-fix</code> (≤2 rounds), which re-runs gates and then the review. When the
+<code>test</code> gate has a <code>scopedCmd</code>, a <code>wrong</code> spec finding must first be proved by
+a repro test that goes red. The repro stays in the tree, and <code>review-fix</code> has
+to make it pass.</li>
 <li>When the fix rounds run out the run <strong>does not block</strong>: the PR opens as a
 <strong>draft labelled <code>adw:review-open</code></strong>, and its body lists the unresolved
 findings. On <code>feat</code> and <code>bug</code> the reviewer can instead send the ticket back
-to plan once (<code>rethink</code>).</li>
-<li>A ticket opts out with <code>review: false</code>.</li>
+to plan once (<code>rethink</code>): the workspace is reset, the plan and build artifacts
+are deleted, and the whole lane re-runs with the review's reasons.</li>
+<li>A ticket opts out with <code>review: false</code>. A target with
+<code>review: {crossProvider: true}</code> runs both reviewers on the other provider at
+the same gear, so Claude's code is reviewed by Codex and the reverse.</li>
 </ul>
 </li>
 <li>
@@ -1231,12 +485,60 @@ labelled <code>adw:house-rule</code>). <code>open-pr</code> renders the PR body 
 journal: what ran, what each gate said, the review verdict, the gears used and
 the captured sessions. A target's <code>prPreview</code> command adds a preview at the top.</li>
 </ul>
+<p>Every label the factory puts on a PR:</p>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Set when</th>
+<th>Draft</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adw:review-open</code></td>
+<td>the review-fix rounds ran out with hard findings left</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>adw:needs-rebase</code></td>
+<td>a rebase conflict was not resolved, or the re-gate was red twice</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>adw:house-rule</code></td>
+<td>the only red gate left is the house-rules gate</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>adw:acceptance-red</code></td>
+<td>the ticket's hidden acceptance tests failed</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>adw:base-red</code></td>
+<td>the PR carries a red inherited from its base</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>adw:review-stale</code></td>
+<td>
+<code>review-delta</code> found something, or a post-PR round pushed new code</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
 <p>Also in the tail:</p>
 <ul>
 <li>
-<code>trace</code> maps the ticket's <code>R1, R2 …</code> to the code that implements them. It is
-<strong>shadow</strong>: it never fails a run, but a requirement it finds no test for
-becomes a finding for the spec reviewer.</li>
+<code>trace</code> maps the ticket's <code>R1, R2 …</code> to the code that implements them. It
+never fails a run. A requirement with no proving test, though, becomes a hard
+<code>missing</code> spec finding filed by the factory itself, so it can open a
+review-fix round.</li>
+<li>
+<code>acceptance</code> runs only for tickets with <code>acceptance: hidden</code>. After the
+re-gate, it runs the ticket's hidden tests on exactly the tree about to be
+pushed. Agents never see those tests, and the journal records counts only.</li>
 <li>
 <code>strip-tags</code> removes the <code>@adw</code> trace annotations the run added, on targets that
 do not keep them.</li>
@@ -1248,193 +550,7 @@ head it vouches for, for the PR body's risk section.</li>
 <hr>
 <div class="markdown-heading"><h2 class="heading-element" id="after-the-pr">After the PR</h2><a id="user-content-after-the-pr" class="anchor" aria-label="Permalink: After the PR" href="#after-the-pr"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p align="center">
-  <svg role="img" aria-label="adw sync, on a schedule or by hand, and adw run both read every open PR through gh: merged moves the ticket to done, closed to rejected, red CI triggers one ci-round, a conflicting or behind PR triggers a rebase-round that re-gates and force-pushes with lease or parks the PR, new review comments get one feedback round, and a blocked ticket whose PR was merged by hand reconciles to done; the factory never merges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 800" style="width:100%;max-width:880px;height:auto" font-family="Inter, system-ui, sans-serif">
-  <defs>
-    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
-    </marker>
-    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
-    </marker>
-    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
-    </marker>
-    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
-    </marker>
-    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
-    </marker>
-    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
-    </marker>
-    <style><![CDATA[
-      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
-      .sub   { font-size: 15px; fill: #E2E8F0; }
-      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
-      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
-      .powner{ font-size: 12px; }
-      .pill  { font-size: 12px; fill: #F1F5F9; }
-      .dbl   { font-size: 14px; fill: #FFFFFF; }
-      .cap   { font-size: 13px; fill: #E2E8F0; }
-      .lg    { font-size: 13px; fill: #F1F5F9; }
-      .tiny  { font-size: 11px; fill: #E2E8F0; }
-
-      /* Entrance choreography. Every element starts hidden and settles into its
-         final state with `forwards`, so the last frame IS the readable diagram.
-         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
-         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
-         block below is the fallback: it forces the settled state for anyone who
-         asks for less motion, and for any renderer that would not animate. */
-      .blk   { opacity: 0; transform: translateY(10px);
-               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
-      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
-      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
-               animation: draw 0.85s ease forwards; }
-      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
-               transform-origin: center;
-               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
-      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
-      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
-      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
-      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
-      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
-      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
-      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
-      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
-
-      @keyframes f      { to { opacity: 1; } }
-      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
-      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
-      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
-      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
-      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
-
-      @media (prefers-reduced-motion: reduce) {
-        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
-      }
-    ]]></style>
-  </defs>
-
-  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">An open PR is still the factory&#8217;s problem.</text>
-  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">src/pipeline/nodes/sync-pr-state.ts &#8212; reads gh, moves the ticket, never merges</text>
-  <g class="blk a1">
-    <rect x="36" y="280" width="214" height="112" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm mono" x="143" y="312" text-anchor="middle">adw sync --rebase</text>
-  <text filter="url(#tss)" class="tiny mono" x="143" y="336" text-anchor="middle">the 60 s tick, or by hand</text>
-  <text filter="url(#tss)" class="tiny mono" x="143" y="356" text-anchor="middle">all targets</text>
-  <text filter="url(#tss)" class="tiny mono" x="143" y="378" text-anchor="middle" fill="#34D399">rebase + feedback rounds</text>
-  </g>
-  <g class="blk a2">
-    <rect x="36" y="430" width="214" height="112" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm mono" x="143" y="462" text-anchor="middle">adw run</text>
-  <text filter="url(#tss)" class="tiny mono" x="143" y="486" text-anchor="middle">before it picks a ticket,</text>
-  <text filter="url(#tss)" class="tiny mono" x="143" y="506" text-anchor="middle">it settles every open PR</text>
-  <text filter="url(#tss)" class="tiny mono" x="143" y="528" text-anchor="middle" fill="#34D399">CI hook only</text>
-  </g>
-  <g class="fade a3">
-    <path d="M252,336 C276,336 270,409 290,409" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
-    <path d="M252,486 C276,486 270,429 290,429" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
-  </g>
-  <g class="pop a4">
-    <rect x="294" y="365" width="170" height="108" rx="12" fill="#0F172A" stroke="#A78BFA" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="379" y="399" text-anchor="middle">open PR</text>
-  <text filter="url(#tss)" class="powner mono" x="379" y="423" text-anchor="middle" fill="#A78BFA">ticket in-review</text>
-  <text filter="url(#tss)" class="tiny mono" x="379" y="449" text-anchor="middle">operator reviews</text>
-  </g>
-  <g class="fade a5">
-    <path d="M466,419 C500,419 490,164 516,164" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
-  </g>
-  <g class="blk a5">
-    <rect x="520" y="148" width="164" height="32" rx="8" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="602" y="169" text-anchor="middle" fill="#34D399">merged</text>
-    <line x1="686" y1="164" x2="706" y2="164" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
-    <rect x="710" y="138" width="168" height="52" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="794" y="170" text-anchor="middle">ticket done</text>
-  <text filter="url(#tss)" class="tiny mono" x="894" y="158">pr-state lands in the</text>
-  <text filter="url(#tss)" class="tiny mono" x="894" y="178">producing run&#8217;s journal</text>
-  </g>
-  <g class="fade a7">
-    <path d="M466,419 C500,419 490,266 516,266" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
-  </g>
-  <g class="blk a7">
-    <rect x="520" y="250" width="164" height="32" rx="8" fill="#0F172A" stroke="#F87171" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="602" y="271" text-anchor="middle" fill="#F87171">closed</text>
-    <line x1="686" y1="266" x2="706" y2="266" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
-    <rect x="710" y="240" width="168" height="52" rx="11" fill="#0F172A" stroke="#F87171" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="794" y="272" text-anchor="middle">ticket rejected</text>
-  <text filter="url(#tss)" class="tiny mono" x="894" y="260">the review feedback</text>
-  <text filter="url(#tss)" class="tiny mono" x="894" y="280">is recorded with it</text>
-  </g>
-  <g class="fade a9">
-    <path d="M466,419 C500,419 490,368 516,368" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
-  </g>
-  <g class="blk a9">
-    <rect x="520" y="352" width="164" height="32" rx="8" fill="#0F172A" stroke="#FBBF24" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="602" y="373" text-anchor="middle" fill="#FBBF24">CI red</text>
-    <line x1="686" y1="368" x2="706" y2="368" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
-    <rect x="710" y="342" width="168" height="52" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="794" y="374" text-anchor="middle">ci-round</text>
-  <text filter="url(#tss)" class="tiny mono" x="894" y="362">ci-repair &#183; gates &#183; push</text>
-  <text filter="url(#tss)" class="tiny mono" x="894" y="382">&#8804;1 per attempt, then blocked</text>
-  </g>
-  <g class="fade a11">
-    <path d="M466,419 C500,419 490,470 516,470" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
-  </g>
-  <g class="blk a11">
-    <rect x="520" y="454" width="164" height="32" rx="8" fill="#0F172A" stroke="#FBBF24" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="602" y="475" text-anchor="middle" fill="#FBBF24">conflict / behind</text>
-    <line x1="686" y1="470" x2="706" y2="470" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
-    <rect x="710" y="444" width="168" height="52" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="794" y="476" text-anchor="middle">rebase-round</text>
-  <text filter="url(#tss)" class="tiny mono" x="894" y="464">resolve &#8804;1 per base sha, &#8804;3 per run</text>
-  <text filter="url(#tss)" class="tiny mono" x="894" y="484">push --force-with-lease, or park</text>
-  </g>
-  <g class="fade a13">
-    <path d="M466,419 C500,419 490,572 516,572" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
-  </g>
-  <g class="blk a13">
-    <rect x="520" y="556" width="164" height="32" rx="8" fill="#0F172A" stroke="#A78BFA" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="602" y="577" text-anchor="middle" fill="#A78BFA">new comments</text>
-    <line x1="686" y1="572" x2="706" y2="572" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
-    <rect x="710" y="546" width="168" height="52" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="794" y="578" text-anchor="middle">feedback-round</text>
-  <text filter="url(#tss)" class="tiny mono" x="894" y="566">agent &#183; gates &#183; lease push</text>
-  <text filter="url(#tss)" class="tiny mono" x="894" y="586">one reply per comment &#183; never blocks</text>
-  </g>
-  <g class="fade a15">
-    <path d="M466,419 C500,419 490,674 516,674" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
-  </g>
-  <g class="blk a15">
-    <rect x="520" y="658" width="164" height="32" rx="8" fill="#0F172A" stroke="#A78BFA" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="602" y="679" text-anchor="middle" fill="#A78BFA">blocked, merged</text>
-    <line x1="686" y1="674" x2="706" y2="674" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
-    <rect x="710" y="648" width="168" height="52" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="794" y="680" text-anchor="middle">ticket done</text>
-  <text filter="url(#tss)" class="tiny mono" x="894" y="668">a hand-published PR</text>
-  <text filter="url(#tss)" class="tiny mono" x="894" y="688">reconciles its ticket</text>
-  </g>
-  <g class="fade a16">
-  <text filter="url(#tss)" class="cap mono" x="590" y="746" text-anchor="middle">the factory never merges, approves or closes its own pull requests &#8212; merging is the second human turn.</text>
-  <text filter="url(#tss)" class="tiny mono" x="590" y="770" text-anchor="middle">a parked PR is a draft labelled adw:needs-rebase; the next rebase tick that succeeds un-parks it.</text>
-  </g>
-</svg>
-
+  <a target="_blank" rel="noopener noreferrer" href="images/07_after_the_pr.svg"><img src="images/07_after_the_pr.svg" alt="adw sync, on a schedule or by hand, and adw run both read every open PR through gh: merged moves the ticket to done, closed to rejected, red CI triggers one ci-round, a conflicting or behind PR triggers a rebase-round that re-gates and force-pushes with lease or parks the PR, new review comments get one feedback round, and a blocked ticket whose PR was merged by hand reconciles to done; the factory never merges" width="880" style="max-width: 100%;"></a>
 </p>
 <p>An open PR is still the factory's job. <code>sync-pr-state</code> reads every <code>in-review</code>
 ticket's PR through <code>gh</code>:</p>
@@ -1480,10 +596,19 @@ ticket's PR through <code>gh</code>:</p>
 <li>
 <strong><code>adw run</code></strong> settles its target's open PRs (CI hook only) before it picks a ticket.</li>
 <li>
-<strong>The sync tick</strong>, every 60 s once <code>adw schedule install</code> has set it up (a
-launchd job on macOS, a systemd user timer on Linux), or <code>adw daemon</code> in-process
-(e.g. in a container). It runs the rebase and feedback rounds, never the CI round.
-<code>adw sync --rebase --all-targets</code> runs the same by hand.</li>
+<strong>The sync tick</strong>, every 60 s once <code>adw schedule install</code> has set it up, or
+<code>adw daemon</code> in-process (e.g. in a container). It runs the rebase and feedback
+rounds, never the CI round. <code>adw sync --rebase --all-targets</code> runs the same by
+hand. The two schedulers are not equal:
+<ul>
+<li>on <strong>macOS</strong>, the launchd job runs <code>adw sync --all-targets --probe</code>, between
+08:00 and midnight local time: PR state, rounds, auto-continue and the TTL
+sweep only;</li>
+<li>on <strong>Linux</strong>, the systemd timer runs <code>adw daemon --once</code>, which adds the
+blocked sweep and the drain below. On a Mac, run <code>adw daemon</code> yourself to get
+them.</li>
+</ul>
+</li>
 <li>
 <strong>After <code>main</code> moves</strong>, the tick measures the new base once and remembers a red,
 so a red composed from two green PRs is seen before the next run, and a base-fix
@@ -1505,8 +630,9 @@ green work a run left behind.</li>
 <li>
 <strong>The drain</strong>, only for a target that sets <code>dispatch: "auto"</code>: one new dispatch
 per tick while a host slot is free and the target has fewer than
-<code>maxConcurrent</code> live runs. The ticket is chosen by the same selection as
-<code>just next</code>.</li>
+<code>maxConcurrent</code> live runs. It takes the first queued ticket by priority, then
+creation date. Unlike <code>just next</code>, it does not skip a ticket whose <code>depends</code>
+are unmet (see <a href="#where-it-can-still-fail">Where it can still fail</a>).</li>
 <li>
 <strong>The TTL sweep</strong>, daily: kept workspaces after 168 h, run directories after 90
 days, transcripts after <code>transcriptsTtlDays</code>.</li>
@@ -1516,205 +642,7 @@ retry and boost a run. No run needs one of them to finish.</p>
 <hr>
 <div class="markdown-heading"><h2 class="heading-element" id="bounded-autonomy">Bounded autonomy</h2><a id="user-content-bounded-autonomy" class="anchor" aria-label="Permalink: Bounded autonomy" href="#bounded-autonomy"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p align="center">
-  <svg role="img" aria-label="Nine bounds listed as rows — repair at 3 rounds, revise at 2, review-fix at 2, CI repair at 1 per attempt, the agent clock, the hard clock, the turn ceiling, the 10-minute stall watchdog and the measured gate exec timeout — each with what it records, above the five engine outcomes green, blocked, deferred, outage and skipped" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 790" style="width:100%;max-width:880px;height:auto" font-family="Inter, system-ui, sans-serif">
-  <defs>
-    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
-    </marker>
-    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
-    </marker>
-    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
-    </marker>
-    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
-    </marker>
-    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
-    </marker>
-    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
-    </marker>
-    <style><![CDATA[
-      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
-      .sub   { font-size: 15px; fill: #E2E8F0; }
-      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
-      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
-      .powner{ font-size: 12px; }
-      .pill  { font-size: 12px; fill: #F1F5F9; }
-      .dbl   { font-size: 14px; fill: #FFFFFF; }
-      .cap   { font-size: 13px; fill: #E2E8F0; }
-      .lg    { font-size: 13px; fill: #F1F5F9; }
-      .tiny  { font-size: 11px; fill: #E2E8F0; }
-
-      /* Entrance choreography. Every element starts hidden and settles into its
-         final state with `forwards`, so the last frame IS the readable diagram.
-         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
-         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
-         block below is the fallback: it forces the settled state for anyone who
-         asks for less motion, and for any renderer that would not animate. */
-      .blk   { opacity: 0; transform: translateY(10px);
-               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
-      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
-      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
-               animation: draw 0.85s ease forwards; }
-      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
-               transform-origin: center;
-               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
-      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
-      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
-      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
-      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
-      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
-      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
-      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
-      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
-
-      @keyframes f      { to { opacity: 1; } }
-      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
-      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
-      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
-      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
-      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
-
-      @media (prefers-reduced-motion: reduce) {
-        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
-      }
-    ]]></style>
-  </defs>
-
-  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">A run cannot burn forever.</text>
-  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">nine of the bounds &#8212; each one records its own trip</text>
-  <g class="blk a1">
-    <rect x="40" y="128" width="1100" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-  <text filter="url(#tss)" class="psm" x="62" y="157">gates &#8594; repair</text>
-    <rect x="356" y="137" width="204" height="28" rx="8" fill="#0F172A" stroke="#FBBF24" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="458" y="156" text-anchor="middle" fill="#FBBF24">&#8804; 3 rounds</text>
-    <rect x="580" y="137" width="196" height="28" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>
-  <text filter="url(#tss)" class="pill mono" x="678" y="156" text-anchor="middle">round</text>
-  <text filter="url(#tss)" class="cap mono" x="800" y="157">one budget per run &#183; stops on a repeat</text>
-  </g>
-  <g class="blk a2">
-    <rect x="40" y="182" width="1100" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-  <text filter="url(#tss)" class="psm" x="62" y="211">red-check &#8594; revise</text>
-    <rect x="356" y="191" width="204" height="28" rx="8" fill="#0F172A" stroke="#FBBF24" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="458" y="210" text-anchor="middle" fill="#FBBF24">&#8804; 2 rounds</text>
-    <rect x="580" y="191" width="196" height="28" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>
-  <text filter="url(#tss)" class="pill mono" x="678" y="210" text-anchor="middle">round</text>
-  <text filter="url(#tss)" class="cap mono" x="800" y="211">bug lane, and feat on agentCanExec:false</text>
-  </g>
-  <g class="blk a3">
-    <rect x="40" y="236" width="1100" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-  <text filter="url(#tss)" class="psm" x="62" y="265">review-spec &#8594; review-fix</text>
-    <rect x="356" y="245" width="204" height="28" rx="8" fill="#0F172A" stroke="#FBBF24" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="458" y="264" text-anchor="middle" fill="#FBBF24">&#8804; 2 rounds</text>
-    <rect x="580" y="245" width="196" height="28" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>
-  <text filter="url(#tss)" class="pill mono" x="678" y="264" text-anchor="middle">retry-continued</text>
-  <text filter="url(#tss)" class="cap mono" x="800" y="265">exhausted: draft PR, adw:review-open</text>
-  </g>
-  <g class="blk a4">
-    <rect x="40" y="290" width="1100" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-  <text filter="url(#tss)" class="psm" x="62" y="319">CI repair, after the PR</text>
-    <rect x="356" y="299" width="204" height="28" rx="8" fill="#0F172A" stroke="#FBBF24" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="458" y="318" text-anchor="middle" fill="#FBBF24">&#8804; 1 per attempt</text>
-    <rect x="580" y="299" width="196" height="28" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>
-  <text filter="url(#tss)" class="pill mono" x="678" y="318" text-anchor="middle">attempt record</text>
-  <text filter="url(#tss)" class="cap mono" x="800" y="319">counted on the ticket &#183; 2nd red = blocked</text>
-  </g>
-  <g class="blk a5">
-    <rect x="40" y="344" width="1100" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-  <text filter="url(#tss)" class="psm" x="62" y="373">agent clock</text>
-    <rect x="356" y="353" width="204" height="28" rx="8" fill="#0F172A" stroke="#F87171" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="458" y="372" text-anchor="middle" fill="#F87171">caps.minutes &#183; 120</text>
-    <rect x="580" y="353" width="196" height="28" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>
-  <text filter="url(#tss)" class="pill mono" x="678" y="372" text-anchor="middle">deadline</text>
-  <text filter="url(#tss)" class="cap mono" x="800" y="373">agent time only, net of waits</text>
-  </g>
-  <g class="blk a6">
-    <rect x="40" y="398" width="1100" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-  <text filter="url(#tss)" class="psm" x="62" y="427">hard clock</text>
-    <rect x="356" y="407" width="204" height="28" rx="8" fill="#0F172A" stroke="#F87171" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="458" y="426" text-anchor="middle" fill="#F87171">max(480, 4&#215;minutes)</text>
-    <rect x="580" y="407" width="196" height="28" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>
-  <text filter="url(#tss)" class="pill mono" x="678" y="426" text-anchor="middle">deadline</text>
-  <text filter="url(#tss)" class="cap mono" x="800" y="427">spares gates and a green tree&#8217;s tail</text>
-  </g>
-  <g class="blk a7">
-    <rect x="40" y="452" width="1100" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-  <text filter="url(#tss)" class="psm" x="62" y="481">turn ceiling</text>
-    <rect x="356" y="461" width="204" height="28" rx="8" fill="#0F172A" stroke="#F87171" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="458" y="480" text-anchor="middle" fill="#F87171">caps.turns &#183; 400/600</text>
-    <rect x="580" y="461" width="196" height="28" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>
-  <text filter="url(#tss)" class="pill mono" x="678" y="480" text-anchor="middle">turn-ceiling</text>
-  <text filter="url(#tss)" class="cap mono" x="800" y="481">agents stop, the tail still runs</text>
-  </g>
-  <g class="blk a8">
-    <rect x="40" y="506" width="1100" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-  <text filter="url(#tss)" class="psm" x="62" y="535">stall watchdog</text>
-    <rect x="356" y="515" width="204" height="28" rx="8" fill="#0F172A" stroke="#F87171" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="458" y="534" text-anchor="middle" fill="#F87171">10 min of silence</text>
-    <rect x="580" y="515" width="196" height="28" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>
-  <text filter="url(#tss)" class="pill mono" x="678" y="534" text-anchor="middle">watchdog</text>
-  <text filter="url(#tss)" class="cap mono" x="800" y="535">caps.stallMinutes overrides it</text>
-  </g>
-  <g class="blk a9">
-    <rect x="40" y="560" width="1100" height="46" rx="10" fill="#0F172A" stroke="#1E293B" stroke-width="1.5"/>
-  <text filter="url(#tss)" class="psm" x="62" y="589">gate exec timeout</text>
-    <rect x="356" y="569" width="204" height="28" rx="8" fill="#0F172A" stroke="#F87171" stroke-width="1.6"/>
-  <text filter="url(#tss)" class="pill mono" x="458" y="588" text-anchor="middle" fill="#F87171">p90&#215;2, else 30 min</text>
-    <rect x="580" y="569" width="196" height="28" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>
-  <text filter="url(#tss)" class="pill mono" x="678" y="588" text-anchor="middle">gate-rerun</text>
-  <text filter="url(#tss)" class="cap mono" x="800" y="589">load: re-run or defer &#183; quiet: gate-hang</text>
-  </g>
-  <text filter="url(#tss)" class="tiny mono" x="458" y="118" text-anchor="middle" fill="#94A3B8">the bound</text>
-  <text filter="url(#tss)" class="tiny mono" x="678" y="118" text-anchor="middle" fill="#94A3B8">what it records</text>
-  <g class="pop a10">
-    <rect x="40" y="632" width="204" height="70" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="142" y="662" text-anchor="middle" fill="#34D399">green</text>
-  <text filter="url(#tss)" class="cap mono" x="142" y="686" text-anchor="middle">PR open &#183; in-review</text>
-  </g>
-  <g class="pop a11">
-    <rect x="264" y="632" width="204" height="70" rx="12" fill="#0F172A" stroke="#F87171" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="366" y="662" text-anchor="middle" fill="#F87171">blocked</text>
-  <text filter="url(#tss)" class="cap mono" x="366" y="686" text-anchor="middle">the journal says why</text>
-  </g>
-  <g class="pop a12">
-    <rect x="488" y="632" width="204" height="70" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="590" y="662" text-anchor="middle" fill="#FBBF24">deferred</text>
-  <text filter="url(#tss)" class="cap mono" x="590" y="686" text-anchor="middle">requeued &#183; resumes</text>
-  </g>
-  <g class="pop a13">
-    <rect x="712" y="632" width="204" height="70" rx="12" fill="#0F172A" stroke="#FBBF24" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="814" y="662" text-anchor="middle" fill="#FBBF24">outage</text>
-  <text filter="url(#tss)" class="cap mono" x="814" y="686" text-anchor="middle">approvals down &#183; requeued</text>
-  </g>
-  <g class="pop a14">
-    <rect x="936" y="632" width="204" height="70" rx="12" fill="#0F172A" stroke="#475569" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname" x="1038" y="662" text-anchor="middle" fill="#E2E8F0">skipped</text>
-  <text filter="url(#tss)" class="cap mono" x="1038" y="686" text-anchor="middle">post-PR round: no-op</text>
-  </g>
-  <g class="fade a15">
-  <text filter="url(#tss)" class="cap mono" x="590" y="734" text-anchor="middle">a clock, ceiling or stall on a still-green, unchanged tree publishes anyway; the PR body names the cut (budget-cut)</text>
-  <text filter="url(#tss)" class="tiny mono" x="590" y="758" text-anchor="middle">more: revise-plan &#8804;1 &#183; transient-retry &#8804;2 &#183; rethink once &#183; PR feedback &#8804;3 &#183; no-progress &#183; per-node turn and context caps &#183; host slots &#183; outage back-off</text>
-  </g>
-</svg>
-
+  <a target="_blank" rel="noopener noreferrer" href="images/03_bounded_autonomy.svg"><img src="images/03_bounded_autonomy.svg" alt="Nine bounds listed as rows — repair at 3 rounds, revise at 2, review-fix at 2, CI repair at 1 per attempt, the agent clock, the hard clock, the turn ceiling, the 10-minute stall watchdog and the measured gate exec timeout — each with what it records, above the five engine outcomes green, blocked, deferred, outage and skipped" width="880" style="max-width: 100%;"></a>
 </p>
 <p>Every bound journals its own trip, so you can always answer "why did it stop"
 from <code>runs/&lt;runId&gt;/journal.jsonl</code>. (The CI-round cap is the exception: it is
@@ -1734,6 +662,12 @@ green tree.</li>
 but the deterministic tail still runs.</li>
 <li>
 <strong>Stall watchdog</strong>: 10 minutes of agent silence; <code>stallMinutes</code> overrides it.</li>
+<li>
+<strong>Session hop.</strong> A long build-family session stops at 60 API calls, or once one
+call's context passes 150k tokens. A fresh session then continues from a
+checkpoint artifact, and the engine still sees one node. This keeps context
+below the long-context price tier. A target's <code>nodeTurnCaps</code> changes the
+call cap per stage.</li>
 <li>
 <strong>Gate exec timeout</strong> is the gate's own <code>timeoutMinutes</code>, else twice its measured
 p90 (at least 5 min), else 30 min, scaled up under heavy-gate load.
@@ -1800,191 +734,7 @@ blocks.</li>
 <hr>
 <div class="markdown-heading"><h2 class="heading-element" id="models-and-routing">Models and routing</h2><a id="user-content-models-and-routing" class="anchor" aria-label="Permalink: Models and routing" href="#models-and-routing"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p align="center">
-  <svg role="img" aria-label="The live routing table: rows are agent stages, columns the chore, feat and bug lanes, each cell a gear and model; plan and both reviewers run on G3 Opus 5.5 in feat and bug, the build family on G1 Sonnet 5.5 medium, build-fix, review-fix and the post-PR agents on G2 Sonnet 5.5 high; repair, revise and review-fix rounds escalate one gear; floors keep plan and reviews at G3 or above" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 780" style="width:100%;max-width:880px;height:auto" font-family="Inter, system-ui, sans-serif">
-  <defs>
-    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
-    </marker>
-    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
-    </marker>
-    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
-    </marker>
-    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
-    </marker>
-    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
-    </marker>
-    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
-    </marker>
-    <style><![CDATA[
-      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
-      .sub   { font-size: 15px; fill: #E2E8F0; }
-      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
-      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
-      .powner{ font-size: 12px; }
-      .pill  { font-size: 12px; fill: #F1F5F9; }
-      .dbl   { font-size: 14px; fill: #FFFFFF; }
-      .cap   { font-size: 13px; fill: #E2E8F0; }
-      .lg    { font-size: 13px; fill: #F1F5F9; }
-      .tiny  { font-size: 11px; fill: #E2E8F0; }
-
-      /* Entrance choreography. Every element starts hidden and settles into its
-         final state with `forwards`, so the last frame IS the readable diagram.
-         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
-         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
-         block below is the fallback: it forces the settled state for anyone who
-         asks for less motion, and for any renderer that would not animate. */
-      .blk   { opacity: 0; transform: translateY(10px);
-               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
-      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
-      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
-               animation: draw 0.85s ease forwards; }
-      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
-               transform-origin: center;
-               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
-      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
-      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
-      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
-      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
-      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
-      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
-      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
-      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
-
-      @keyframes f      { to { opacity: 1; } }
-      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
-      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
-      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
-      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
-      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
-
-      @media (prefers-reduced-motion: reduce) {
-        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
-      }
-    ]]></style>
-  </defs>
-
-  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">The model is a table, not an agent.</text>
-  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">routing: live &#8212; src/pipeline/router.ts picks a gear per lane and stage</text>
-  <g class="pop a1">
-    <g class="pulse">    <rect x="40" y="118" width="200" height="34" rx="9" fill="#0F172A" stroke="#34D399" stroke-width="2"/></g>
-  <text filter="url(#tss)" class="dbl mono" x="140" y="140" text-anchor="middle" fill="#34D399">routing: live</text>
-  </g>
-  <g class="fade a1">
-  <text filter="url(#tss)" class="pname mono" x="444" y="142" text-anchor="middle">chore</text>
-  <text filter="url(#tss)" class="pname mono" x="716" y="142" text-anchor="middle">feat</text>
-  <text filter="url(#tss)" class="pname mono" x="988" y="142" text-anchor="middle">bug</text>
-  </g>
-  <g class="blk a2">
-  <text filter="url(#tss)" class="psm" x="40" y="193">plan</text>
-  <text filter="url(#tss)" class="cap mono" x="444" y="193" text-anchor="middle">&#8212;</text>
-    <rect x="588" y="166" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="602" y="192" fill="#FFFFFF">G3 &#183; Opus 5.5 high</text>
-    <rect x="860" y="166" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="874" y="192" fill="#FFFFFF">G3 &#183; Opus 5.5 high</text>
-  </g>
-  <g class="blk a3">
-  <text filter="url(#tss)" class="psm" x="40" y="243">build &#183; build-test-only</text>
-    <rect x="316" y="216" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="330" y="242" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
-    <rect x="588" y="216" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="602" y="242" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
-    <rect x="860" y="216" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="874" y="242" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
-  </g>
-  <g class="blk a4">
-  <text filter="url(#tss)" class="psm" x="40" y="293">test</text>
-  <text filter="url(#tss)" class="cap mono" x="444" y="293" text-anchor="middle">&#8212;</text>
-    <rect x="588" y="266" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="602" y="292" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
-  <text filter="url(#tss)" class="cap mono" x="988" y="293" text-anchor="middle">&#8212;</text>
-  </g>
-  <g class="blk a5">
-  <text filter="url(#tss)" class="psm" x="40" y="343">build-fix</text>
-  <text filter="url(#tss)" class="cap mono" x="444" y="343" text-anchor="middle">&#8212;</text>
-  <text filter="url(#tss)" class="cap mono" x="716" y="343" text-anchor="middle">&#8212;</text>
-    <rect x="860" y="316" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="874" y="342" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
-  </g>
-  <g class="blk a6">
-  <text filter="url(#tss)" class="psm" x="40" y="393">revise-test-only</text>
-  <text filter="url(#tss)" class="cap mono" x="444" y="393" text-anchor="middle">&#8212;</text>
-  <text filter="url(#tss)" class="cap mono" x="716" y="393" text-anchor="middle">&#8212;</text>
-    <rect x="860" y="366" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="874" y="385" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
-  <text filter="url(#tss)" class="tiny mono" x="874" y="401" fill="#FBBF24">round 2 runs G2</text>
-  </g>
-  <g class="blk a7">
-  <text filter="url(#tss)" class="psm" x="40" y="443">repair</text>
-    <rect x="316" y="416" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="330" y="435" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
-  <text filter="url(#tss)" class="tiny mono" x="330" y="451" fill="#FBBF24">round 3 runs G2</text>
-    <rect x="588" y="416" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="602" y="435" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
-  <text filter="url(#tss)" class="tiny mono" x="602" y="451" fill="#FBBF24">round 3 runs G2</text>
-    <rect x="860" y="416" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="874" y="435" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
-  <text filter="url(#tss)" class="tiny mono" x="874" y="451" fill="#FBBF24">round 3 runs G2</text>
-  </g>
-  <g class="blk a8">
-  <text filter="url(#tss)" class="psm" x="40" y="493">review-standards &#183; spec</text>
-    <rect x="316" y="466" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="330" y="492" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
-    <rect x="588" y="466" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="602" y="492" fill="#FFFFFF">G3 &#183; Opus 5.5 high</text>
-    <rect x="860" y="466" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="874" y="492" fill="#FFFFFF">G3 &#183; Opus 5.5 high</text>
-  </g>
-  <g class="blk a9">
-  <text filter="url(#tss)" class="psm" x="40" y="543">review-fix</text>
-    <rect x="316" y="516" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="330" y="535" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
-  <text filter="url(#tss)" class="tiny mono" x="330" y="551" fill="#FBBF24">round 2 runs G3</text>
-    <rect x="588" y="516" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="602" y="535" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
-  <text filter="url(#tss)" class="tiny mono" x="602" y="551" fill="#FBBF24">round 2 runs G3</text>
-    <rect x="860" y="516" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="874" y="535" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
-  <text filter="url(#tss)" class="tiny mono" x="874" y="551" fill="#FBBF24">round 2 runs G3</text>
-  </g>
-  <g class="blk a10">
-  <text filter="url(#tss)" class="psm" x="40" y="593">ci-repair &#183; rebase-resolve</text>
-    <rect x="316" y="566" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="330" y="592" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
-    <rect x="588" y="566" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="602" y="592" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
-    <rect x="860" y="566" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="powner mono" x="874" y="592" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
-  </g>
-  <g class="fade a12">
-    <rect x="40" y="628" width="1100" height="132" rx="10" fill="#0F172A" stroke="#334155" stroke-width="2"/>
-  <text filter="url(#tss)" class="cap mono" x="60" y="656">ladder: G0/G0+ Haiku 4.5 &#183; G1/G2 Sonnet 5.5 medium/high &#183; G3/G4 Opus 5.5 high/xhigh &#183; G5 Fable 5.1 &#8212; Codex: luna/terra &#183; sol &#183; astra</text>
-  <text filter="url(#tss)" class="cap mono" x="60" y="680" fill="#FBBF24">floors, feat and bug: plan and both reviewers never below G3; the build family never below G0+</text>
-  <text filter="url(#tss)" class="cap mono" x="60" y="704">a ticket&#8217;s agents.&lt;stage&gt; pin is absolute: no floor, no escalation &#183; a capability-shaped block starts that stage one gear up next attempt</text>
-  <text filter="url(#tss)" class="cap mono" x="60" y="728">routing: off (the default) keeps the G2 default; shadow journals this plan without acting on it</text>
-  <text filter="url(#tss)" class="tiny mono" x="60" y="748">routingSize: live lets the ticket&#8217;s size or complexity: extreme pick the small, large or extreme column</text>
-  </g>
-</svg>
-
+  <a target="_blank" rel="noopener noreferrer" href="images/08_model_routing.svg"><img src="images/08_model_routing.svg" alt="The live routing table: rows are agent stages, columns the chore, feat and bug lanes, each cell a gear and model; plan and both reviewers run on G3 Opus 5.5 in feat and bug, the build family on G1 Sonnet 5.5 medium, build-fix, review-fix and the post-PR agents on G2 Sonnet 5.5 high; repair, revise and review-fix rounds escalate one gear; floors keep plan and reviews at G3 or above" width="880" style="max-width: 100%;"></a>
 </p>
 <p><strong>Two coding agents</strong> sit behind one injected query seam:</p>
 <ul>
@@ -2184,144 +934,42 @@ default.</p>
 <hr>
 <div class="markdown-heading"><h2 class="heading-element" id="isolation">Isolation</h2><a id="user-content-isolation" class="anchor" aria-label="Permalink: Isolation" href="#isolation"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p align="center">
-  <svg role="img" aria-label="Any lane talking to one Workspace interface, which fans out to three cards: worktree, free and the default; container, local compute via Docker; and remote, a billed E2B sandbox" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 596" style="width:100%;max-width:880px;height:auto" font-family="Inter, system-ui, sans-serif">
-  <defs>
-    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
-    </marker>
-    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
-    </marker>
-    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
-    </marker>
-    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
-    </marker>
-    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
-    </marker>
-    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
-    </marker>
-    <style><![CDATA[
-      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
-      .sub   { font-size: 15px; fill: #E2E8F0; }
-      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
-      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
-      .powner{ font-size: 12px; }
-      .pill  { font-size: 12px; fill: #F1F5F9; }
-      .dbl   { font-size: 14px; fill: #FFFFFF; }
-      .cap   { font-size: 13px; fill: #E2E8F0; }
-      .lg    { font-size: 13px; fill: #F1F5F9; }
-      .tiny  { font-size: 11px; fill: #E2E8F0; }
-
-      /* Entrance choreography. Every element starts hidden and settles into its
-         final state with `forwards`, so the last frame IS the readable diagram.
-         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
-         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
-         block below is the fallback: it forces the settled state for anyone who
-         asks for less motion, and for any renderer that would not animate. */
-      .blk   { opacity: 0; transform: translateY(10px);
-               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
-      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
-      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
-               animation: draw 0.85s ease forwards; }
-      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
-               transform-origin: center;
-               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
-      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
-      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
-      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
-      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
-      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
-      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
-      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
-      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
-
-      @keyframes f      { to { opacity: 1; } }
-      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
-      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
-      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
-      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
-      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
-
-      @media (prefers-reduced-motion: reduce) {
-        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
-      }
-    ]]></style>
-  </defs>
-
-  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">One Workspace interface. Three places to run it.</text>
-  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">the lanes are written against one interface &#8212; src/workspace/{worktree,container,e2b}.ts</text>
-  <g class="blk a1">
-    <rect x="420" y="122" width="340" height="50" rx="12" fill="#0F172A" stroke="#475569" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="590" y="153" text-anchor="middle">chore &#183; feat &#183; bug &#8212; any lane</text>
-  </g>
-  <line class="ln a2" x1="590" y1="174" x2="590" y2="198" stroke="#94A3B8" stroke-width="2" marker-end="url(#ag)"/>
-  <g class="pop a2">
-    <g class="pulse">    <rect x="340" y="202" width="500" height="56" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/></g>
-  <text filter="url(#tss)" class="pname mono" x="590" y="228" text-anchor="middle">interface Workspace</text>
-  <text filter="url(#tss)" class="tiny mono" x="590" y="248" text-anchor="middle">exec &#183; agentEnv &#183; push &#183; teardown</text>
-  </g>
-  <line class="ln a3" x1="590" y1="260" x2="200" y2="306" stroke="#475569" stroke-width="1.6"/>
-  <g class="blk a4">
-    <rect x="40" y="310" width="320" height="206" rx="14" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname mono" x="64" y="348" fill="#FFFFFF">worktree</text>
-    <rect x="64" y="364" width="272" height="26" rx="7" fill="#0F172A" stroke="#34D399" stroke-width="1.4"/>
-  <text filter="url(#tss)" class="pill mono" x="200" y="382" text-anchor="middle" fill="#34D399">free &#183; the default</text>
-  <text filter="url(#tss)" class="tiny mono" x="64" y="414">git worktree under runs/&lt;runId&gt;/workspace</text>
-  <text filter="url(#tss)" class="tiny mono" x="64" y="438">just run &lt;ticket&gt;</text>
-  <text filter="url(#tss)" class="tiny mono" x="64" y="462">the ONLY kind --provider codex supports</text>
-  <text filter="url(#tss)" class="tiny mono" x="64" y="486">the agent runs on your machine, your auth</text>
-  </g>
-  <line class="ln a4" x1="590" y1="260" x2="590" y2="306" stroke="#475569" stroke-width="1.6"/>
-  <g class="blk a5">
-    <rect x="430" y="310" width="320" height="206" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname mono" x="454" y="348" fill="#FFFFFF">container</text>
-    <rect x="454" y="364" width="272" height="26" rx="7" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4"/>
-  <text filter="url(#tss)" class="pill mono" x="590" y="382" text-anchor="middle" fill="#38BDF8">local compute</text>
-  <text filter="url(#tss)" class="tiny mono" x="454" y="414">docker &#183; adw-agent:2.1.287</text>
-  <text filter="url(#tss)" class="tiny mono" x="454" y="438">just run-container &lt;ticket&gt;</text>
-  <text filter="url(#tss)" class="tiny mono" x="454" y="462">needs: just image, CLAUDE_CODE_OAUTH_TOKEN</text>
-  <text filter="url(#tss)" class="tiny mono" x="454" y="486">repo in as a git bundle, push host-side</text>
-  </g>
-  <line class="ln a5" x1="590" y1="260" x2="980" y2="306" stroke="#475569" stroke-width="1.6"/>
-  <g class="blk a6">
-    <rect x="820" y="310" width="320" height="206" rx="14" fill="#0F172A" stroke="#F87171" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname mono" x="844" y="348" fill="#FFFFFF">remote</text>
-    <rect x="844" y="364" width="272" height="26" rx="7" fill="#0F172A" stroke="#F87171" stroke-width="1.4"/>
-  <text filter="url(#tss)" class="pill mono" x="980" y="382" text-anchor="middle" fill="#F87171">BILLED &#183; E2B</text>
-  <text filter="url(#tss)" class="tiny mono" x="844" y="414">an E2B cloud sandbox</text>
-  <text filter="url(#tss)" class="tiny mono" x="844" y="438">just run-remote &lt;ticket&gt;</text>
-  <text filter="url(#tss)" class="tiny mono" x="844" y="462">needs: E2B_API_KEY, template, OAuth token</text>
-  <text filter="url(#tss)" class="tiny mono" x="844" y="486">repo in as a git bundle, push host-side</text>
-  </g>
-  <g class="fade a8">
-  <text filter="url(#tss)" class="cap mono" x="590" y="550" text-anchor="middle">nothing escalates on its own &#8212; isolation is a flag you type.</text>
-  <text filter="url(#tss)" class="cap mono" x="590" y="572" text-anchor="middle">the engine has no teardown: a blocked run&#8217;s workspace is kept; the daily TTL sweep (168 h) or adw clean reclaims it.</text>
-  </g>
-</svg>
-
+  <a target="_blank" rel="noopener noreferrer" href="images/04_isolation.svg"><img src="images/04_isolation.svg" alt="adw run --isolation picks one of three Workspace kinds behind one interface. Three columns show how each spawns a run: worktree cuts a git worktree from origin/base, runs the agent and gates on the host with the host's Claude login, pushes from the worktree and keeps it on a block; container sends the repo in as a git bundle, runs the agent inside with the OAuth token given at exec time only, pushes from the host, and leaves the container EXITED on a block; remote creates an E2B sandbox, relocks it as root, sends a bundle in, runs the agent inside, reads the bundle out to push from the host, and pauses the sandbox filesystem-only on a block" width="880" style="max-width: 100%;"></a>
 </p>
 <p>One <code>Workspace</code> interface has three implementations. The lanes are written against
 the interface; a few nodes still branch on the kind (the rebase tail and gate hosts
 are worktree-only).</p>
+<p>How each kind spawns a run (<code>src/workspace/{worktree,container,e2b}.ts</code>):</p>
+<ul>
+<li>
+<strong>worktree.</strong> The factory fetches the target repo and cuts
+<code>&lt;branchPrefix&gt;&lt;id&gt;</code> from <code>origin/&lt;base&gt;</code> as a git worktree under
+<code>runs/&lt;runId&gt;/workspace</code>. The agent, <code>setup</code> and the gates all run on your
+machine. The agent uses your host Claude login. The push is a plain
+<code>git push</code> with your keyring <code>gh</code>.</li>
+<li>
+<strong>container.</strong> The host packs the repo as a <code>git bundle</code>, starts the
+<code>adw-agent:&lt;claude-code-version&gt;</code> image, copies the bundle in, and fetches it
+into <code>/work/repo</code> on a fresh branch. There is no bind mount of your repo. The
+agent process runs inside the container, and <code>CLAUDE_CODE_OAUTH_TOKEN</code> is
+passed at <code>docker exec</code> time only. The checkout has no <code>origin</code> and no
+credential helper. The gate-green branch leaves as a bundle and is pushed
+<strong>from the host</strong>, with a short-lived <code>gh auth token</code> that never enters the
+container.</li>
+<li>
+<strong>remote.</strong> The same model on an E2B sandbox built from the same Dockerfile.
+Right after <code>Sandbox.create</code>, root runs <code>chmod -R go-w /usr/local</code> before any
+agent command. The bundle goes in with <code>files.write</code> and comes out with
+<code>files.read</code>. <code>E2B_API_KEY</code> stays on the host. A blocked sandbox pauses with
+its filesystem only (<code>keepMemory: false</code>), so the OAuth token is never written
+into a memory snapshot. The default size is 2 vCPU / 4 GB; a target's
+<code>sandbox: {cpus, memoryMB}</code> asks for a bigger template.</li>
+</ul>
+<p>Before any agent starts, the factory strips <code>GITHUB_TOKEN</code>, <code>GH_TOKEN</code>,
+<code>ANTHROPIC_API_KEY</code> and every <code>*_TOKEN</code>, <code>*_SECRET</code>, <code>*_KEY</code> and <code>*_PASSWORD</code>
+variable from the agent's environment. <code>--provider codex</code> runs in worktree only.
+The operator's global skills reach worktree agents only: a container or remote
+run drops them and prints a warning.</p>
 <table>
 <thead>
 <tr>
@@ -2360,7 +1008,7 @@ are worktree-only).</p>
 <code>isolation</code> field is accepted but not read yet.) The engine has no teardown
 capability. A blocked run's workspace is kept for you to inspect; the daily TTL
 sweep reclaims it after 168 h, and <code>adw clean</code> reclaims it on demand:</p>
-<div class="highlight highlight-source-shell"><pre>just workspace <span class="pl-k">&lt;</span>run-id<span class="pl-k">&gt;</span>              <span class="pl-c"><span class="pl-c">#</span> container id / sandbox id (container and remote runs)</span>
+<div class="highlight highlight-source-shell"><pre>just workspace <span class="pl-k">&lt;</span>run-id<span class="pl-k">&gt;</span>              <span class="pl-c"><span class="pl-c">#</span> kind + kept path, container id or sandbox id</span>
 just clean                           <span class="pl-c"><span class="pl-c">#</span> reclaim kept workspaces (spares in-progress / in-review)</span>
 just <span class="pl-c1">kill</span> <span class="pl-k">&lt;</span>ticket-id<span class="pl-k">&gt;</span>                <span class="pl-c"><span class="pl-c">#</span> stop a live run; the ticket goes to blocked, not limbo</span></pre></div>
 <p>Isolation is about where the <em>agent</em> runs. Gates can be containerised separately.
@@ -2396,8 +1044,7 @@ an unknown key is refused, with the nearest known one suggested.</p>
 <tbody>
 <tr>
 <td><code>id</code></td>
-<td>equals the file name; ends in <code>-&lt;6 hex&gt;</code>
-</td>
+<td>equals the file name: <code>&lt;family&gt;-&lt;n&gt;-&lt;slug&gt;-&lt;6 hex&gt;</code>. It is also the branch, lock and run-id prefix</td>
 </tr>
 <tr>
 <td><code>type</code></td>
@@ -2417,8 +1064,12 @@ an unknown key is refused, with the nearest known one suggested.</p>
 </td>
 </tr>
 <tr>
+<td><code>created</code></td>
+<td>required, <code>YYYY-MM-DD</code>; breaks priority ties, oldest first</td>
+</tr>
+<tr>
 <td><code>depends</code></td>
-<td>ticket ids that must be <code>done</code> before dispatch</td>
+<td>ticket ids, in any target's store, that must be <code>done</code> before dispatch; <code>pr:&lt;n&gt;</code> waits for that PR to merge</td>
 </tr>
 <tr>
 <td><code>attempts</code></td>
@@ -2426,7 +1077,7 @@ an unknown key is refused, with the nearest known one suggested.</p>
 </tr>
 <tr>
 <td><code>caps</code></td>
-<td>optional clock and turn overrides</td>
+<td>optional clock and turn overrides; <code>minutes</code> and <code>turns</code> are both required</td>
 </tr>
 <tr>
 <td>
@@ -2440,7 +1091,7 @@ an unknown key is refused, with the nearest known one suggested.</p>
 </tr>
 <tr>
 <td><code>conflicts</code></td>
-<td>tickets that must not run at the same time</td>
+<td>tickets that must not overlap: dispatch is refused while a peer is <code>in-progress</code> <strong>or <code>in-review</code></strong>, in either direction</td>
 </tr>
 <tr>
 <td><code>allowTestRemoval</code></td>
@@ -2451,6 +1102,10 @@ an unknown key is refused, with the nearest known one suggested.</p>
 <td>the base's failing tests this ticket claims to fix</td>
 </tr>
 <tr>
+<td><code>acceptance: hidden</code></td>
+<td>the run ends with the ticket's hidden acceptance tests, which agents never see</td>
+</tr>
+<tr>
 <td><code>complexity: extreme</code></td>
 <td>reads the extreme routing column, on targets with <code>routingSize: live</code>
 </td>
@@ -2459,12 +1114,12 @@ an unknown key is refused, with the nearest known one suggested.</p>
 <td>
 <code>epic</code> · <code>children</code> · <code>feature</code>
 </td>
-<td>grouping, for the board</td>
+<td>grouping: an epic lists <code>children: [a, b]</code>; <code>feature: &lt;name&gt;</code> (or <code>&lt;name&gt;/&lt;part&gt;</code>) scopes the backlog graph and Insights</td>
 </tr>
 <tr>
 <td>
 <code>R&lt;n&gt;</code> lines</td>
-<td>required since 2026-10-04; review, trace and <code>build</code> / <code>build-fix</code> read them. A <code>bug</code> carries exactly one</td>
+<td>required (a store's <code>store.json</code> <code>legacyUntil</code> date exempts older tickets); review, trace and <code>build</code> / <code>build-fix</code> read them. A <code>bug</code> carries exactly one</td>
 </tr>
 <tr>
 <td>
@@ -2481,6 +1136,22 @@ can point elsewhere instead, for example one separate git repo with a directory 
 target. Beside a store's target directories the factory looks for <code>specs/&lt;target&gt;/</code>,
 the run ledger and curated knowledge, so ticket churn never touches the code repo. The pickup protocol for building the factory
 itself is in <code>tickets/README.md</code>.</p>
+<p>The two layouts are not equal. The learning loop needs the central one:</p>
+<pre><code>&lt;store&gt;/                    one git repo (the "ticket store")
+├── &lt;target&gt;/               ticketsDir for that target: one .md per ticket
+├── specs/&lt;target&gt;/         spec documents a ticket cites, staged for the plan agent
+├── specs/&lt;feature&gt;/        index.json lists a feature's tickets (backlog graph, Insights)
+├── ledger/&lt;target&gt;/        what each run taught the factory (written at run-end)
+├── trace/&lt;target&gt;/         the R-line → code map of each shipped ticket
+└── knowledge/&lt;pack&gt;/       curated house rules, staged for agents
+</code></pre>
+<p>The ledger, trace records and knowledge exist only when the store directory is
+named after its target, as above. With the default in-repo <code>tickets/</code> store a run
+writes no ledger, so the learning loop and most Insights panels stay empty.</p>
+<p>Every status change is a commit (<code>adw: &lt;id&gt; → &lt;status&gt;</code>) on the store's
+checked-out branch. With the default in-repo store, that is your local <code>main</code>.
+Those commits are never pushed by the factory, and PR branches are cut from
+<code>origin/&lt;base&gt;</code>, so they do not leak into PRs.</p>
 <div class="highlight highlight-source-shell"><pre>just tickets     <span class="pl-c"><span class="pl-c">#</span> every ticket the parser accepts, with type and status</span>
 just next        <span class="pl-c"><span class="pl-c">#</span> queued AND every dependency met — what is runnable now</span>
 just status      <span class="pl-c"><span class="pl-c">#</span> status, priority, attempts and last run per ticket</span>
@@ -2559,6 +1230,34 @@ lives in <strong>this</strong> repo at <code>targets/&lt;name&gt;.json</code> an
 <tr>
 <td><code>provider</code></td>
 <td>the run's provider when <code>--provider</code> is not given</td>
+</tr>
+<tr>
+<td><code>github</code></td>
+<td>
+<code>owner/repo</code>, when <code>origin</code> does not say it</td>
+</tr>
+<tr>
+<td><code>review: {crossProvider: true}</code></td>
+<td>run both reviewers on the other provider (see <a href="#the-shared-tail-review-and-rebase">the shared tail</a>)</td>
+</tr>
+<tr>
+<td><code>trace: {tags}</code></td>
+<td>
+<code>strip</code> (default) removes the <code>@adw</code> trace annotations before commit; <code>keep</code> leaves them</td>
+</tr>
+<tr>
+<td><code>remote: {gates}</code></td>
+<td>gates that may run on an SSH gate host listed in <code>ADW_HOME/gate-hosts.json</code>, chosen per run with <code>--gate-host</code>
+</td>
+</tr>
+<tr>
+<td><code>sandbox: {cpus, memoryMB}</code></td>
+<td>E2B sandbox size for <code>remote</code> isolation</td>
+</tr>
+<tr>
+<td><code>repoLocal</code></td>
+<td>
+<code>true</code> also reads <code>adw.json</code> from the target repo; factory-side keys win</td>
 </tr>
 <tr>
 <td><code>agents</code></td>
@@ -2717,149 +1416,148 @@ highest-leverage files in the repo: they are where your standards live.</p>
 <p>The <code>assemble-*</code> nodes render each prompt, substituting:</p>
 <ul>
 <li>the ticket body</li>
-<li>the target's <code>context</code> files</li>
+<li>pointers to the target's <code>context</code> files, which the agent reads itself</li>
 <li>the previous stage's artifacts</li>
-<li>resolved specs, prior work and curated knowledge</li>
+<li>resolved specs, prior work and curated knowledge (staged as files under
+<code>.adw/artifacts/</code>)</li>
 </ul>
 <p>Context transfers in <strong>code</strong>, not in conversation.</p>
 <hr>
+<div class="markdown-heading"><h2 class="heading-element" id="the-board-adw-web">The board: <code>adw web</code>
+</h2><a id="user-content-the-board-adw-web" class="anchor" aria-label="Permalink: The board: adw web" href="#the-board-adw-web"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><code>adw web</code> (<code>just web</code>) is the live view of everything above: a Preact app on
+<code>127.0.0.1</code>, behind a token printed at launch (or fixed with <code>ADW_WEB_TOKEN</code>). It
+reads <code>runs/</code>, every target's ticket store, the host-slot files and a <code>gh pr list</code>
+per target, refreshed every 60 s. Runs and the backlog stream over SSE.</p>
+<blockquote>
+<p>The screenshots below show a <strong>fictional project</strong>, "Ledgerline": two targets
+(<code>ledger-api</code>, <code>ledger-web</code>), 24 tickets, two features and one epic. Durations and
+costs are illustrative, not measurements. Your board shows your own targets.</p>
+</blockquote>
+<div class="markdown-heading"><h3 class="heading-element" id="board-one-card-per-ticket">Board: one card per ticket</h3><a id="user-content-board-one-card-per-ticket" class="anchor" aria-label="Permalink: Board: one card per ticket" href="#board-one-card-per-ticket"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p align="center">
+  <a target="_blank" rel="noopener noreferrer" href="images/screens/board.png"><img src="images/screens/board.png" alt="The adw web board for the fictional ledger-api and ledger-web projects: a header with ticket, run, live, green and blocked counts, slots and filters; a left rail listing this machine with two live runs (pay-04 in repair, inv-05 in build) and an unconfigured e2b sandbox; then a grid of cards, one per ticket, each with its id, title, a dot strip of the nodes it walked coloured by phase, its outcome (agent build, agent repair, success, deferred, or a red blocked reason), cost, duration, tokens and PR chips such as CI green, awaiting review and merged" width="880" style="max-width: 100%;"></a>
+</p>
+<ul>
+<li>
+<strong>A card is a ticket</strong>, showing its latest run. The dot strip is the run's
+node walk, coloured by phase (setup, plan, build, test, gates, review, ship).</li>
+<li>
+<strong>Live</strong> means no <code>run-end</code> yet and a heartbeat under 60 s old. A blocked card
+shows the journal's own reason. PR chips (CI, review, merge state) come from
+the <code>gh</code> index.</li>
+<li>
+<strong>The rail</strong> lists the runners: this machine's host slots, any SSH gate hosts,
+and the E2B entry. Every target is a collapsible group with its green rate, a
+<strong>Pause project</strong> switch and the <strong>auto-continue</strong> switch.</li>
+<li>
+<strong>Clicking a card</strong> opens a focus panel (Run, Walk, Gates, Tools, Cost, Route,
+Result) and an action bar. Each control arms on the first click, showing its
+exact consequence, and fires on the second.</li>
+<li>
+<strong>The usage chip</strong> shows spend priced from the journals, Claude's
+subscription headroom (read from <code>claude -p /usage</code>) and local Codex sessions.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element" id="a-run-gantt-ledger-journey">A run: gantt, ledger, journey</h3><a id="user-content-a-run-gantt-ledger-journey" class="anchor" aria-label="Permalink: A run: gantt, ledger, journey" href="#a-run-gantt-ledger-journey"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p align="center">
+  <a target="_blank" rel="noopener noreferrer" href="images/screens/run.png"><img src="images/screens/run.png" alt="The run view of a green feat run: a header with outcome, CI state, duration, agent and factory time, turns, tokens and cost; a gantt chart with one row per agent stage (plan, build, test, repair, review-standards, review-spec) labelled with its provider, model, effort and gear, plus a code row for deterministic nodes and open-pr; the repair row shows two rounds after red gates" width="880" style="max-width: 100%;"></a>
+</p>
+<p><code>/run?id=&lt;runId&gt;</code> (or a click from the board) opens one run. The gantt row per
+stage carries the gear and model it ran on; deterministic nodes share the thin
+<code>code</code> row. Gate passes show red or green. The <strong>ledger</strong> tab lists every node in
+order; <strong>journey</strong> groups the run into phases: where the time went, which
+loops fired, and what is left. Each node opens a drawer with its rendered prompt, model, usage and
+review findings. A blocked run opens on its failing node.</p>
+<div class="markdown-heading"><h3 class="heading-element" id="backlog-what-is-runnable-waiting-blocked">Backlog: what is runnable, waiting, blocked</h3><a id="user-content-backlog-what-is-runnable-waiting-blocked" class="anchor" aria-label="Permalink: Backlog: what is runnable, waiting, blocked" href="#backlog-what-is-runnable-waiting-blocked"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p align="center">
+  <a target="_blank" rel="noopener noreferrer" href="images/screens/backlog.png"><img src="images/screens/backlog.png" alt="The backlog tab: project chips with per-state counts, a feature picker, filters for state, lane, priority and PR, a review desk with two open PRs, a NEXT UP banner naming the next dispatchable ticket with a copyable adw run command, and rows grouped into Blocked (with the reason), Waiting (with the unmet dependency named), Ready, Running, In-Flight (with PR chips) and Other (an epic at 2/6 done and a manual operator ticket)" width="880" style="max-width: 100%;"></a>
+</p>
+<p>Every ticket of every target, read with the real parser. Rows are grouped by
+state or by dependency <strong>wave</strong>. Each row says <em>why it is where it is</em>: the
+blocked reason, the unmet dependency (<code>need inv-04</code>), <code>ready to dispatch</code>, or its
+open PR. <strong>Next up</strong> is the top <code>ready</code> row under the active filters, with its
+<code>adw run</code> command ready to copy. The <strong>review desk</strong> sorts open PRs into what needs you
+(review, merge, changes, CI fix, rebase).</p>
+<div class="markdown-heading"><h3 class="heading-element" id="dependency-graph-and-features">Dependency graph and features</h3><a id="user-content-dependency-graph-and-features" class="anchor" aria-label="Permalink: Dependency graph and features" href="#dependency-graph-and-features"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p align="center">
+  <a target="_blank" rel="noopener noreferrer" href="images/screens/backlog-graph.png"><img src="images/screens/backlog-graph.png" alt="The backlog dependency graph in full-screen mode for the whole ledger-api project: tickets laid out in four waves left to right, coloured by state (done, ready, running, in flight, blocked, waiting, queued), with edges for met and unmet dependencies, the epic and the manual operator ticket drawn dashed, and a summary line reading 3 running, 2 blocked, 1 held behind a block" width="880" style="max-width: 100%;"></a>
+</p>
+<p>The <strong>graph</strong> button turns the backlog into its dependency graph. Columns are
+waves: wave 1 can fire now, wave 2 fires after it, and so on. Edges are <code>depends</code>
+(solid when unmet), dashed for outside and <code>manual</code> dependencies, and the
+critical path is highlighted. A ticket waiting on a blocked one is counted as
+<em>held behind a block</em>.</p>
+<p align="center">
+  <a target="_blank" rel="noopener noreferrer" href="images/screens/feature-graph.png"><img src="images/screens/feature-graph.png" alt="The dependency graph scoped to the invoicing feature across two projects: done tickets inv-02 and inv-03 on the left, wave 1 with inv-05 running, inv-04 and web-inv-02 in flight and inv-07 ready, and wave 2 with inv-06 and web-inv-03 waiting on open dependencies" width="880" style="max-width: 100%;"></a>
+</p>
+<p>A <strong>feature</strong> groups tickets across targets. A ticket joins one with a
+<code>feature: &lt;name&gt;</code> line, and <code>&lt;store&gt;/specs/&lt;name&gt;/index.json</code> lists the feature's
+tickets. The picker shows each feature's progress, and selecting one scopes the
+graph to it, across projects (above: <code>invoicing</code>, 2 projects).</p>
+<div class="markdown-heading"><h3 class="heading-element" id="insights-where-runs-stop-what-a-ticket-traces-to">Insights: where runs stop, what a ticket traces to</h3><a id="user-content-insights-where-runs-stop-what-a-ticket-traces-to" class="anchor" aria-label="Permalink: Insights: where runs stop, what a ticket traces to" href="#insights-where-runs-stop-what-a-ticket-traces-to"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p align="center">
+  <a target="_blank" rel="noopener noreferrer" href="images/screens/lane-health.png"><img src="images/screens/lane-health.png" alt="Insights, Lane health tab, Funnel mode: headline cards for runs with a lane, dispatch to open-pr rate, top blocked cause, repair round 3 convergence and suite minutes per run; then the feat lane drawn top to bottom, one bar per node with how many runs reached it, violet arcs for skipped nodes, a red mark where runs stopped, and on the right each loop with its bound and round-by-round convergence" width="880" style="max-width: 100%;"></a>
+</p>
+<p><code>/insights</code> aggregates the journals over 7, 30 or 90 days, scoped by target,
+feature and lane. Six tabs:</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Modes</th>
+<th>Answers</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overview</td>
+<td>—</td>
+<td>how each target did</td>
+<td>journals; the ledger for the top cause</td>
+</tr>
+<tr>
+<td>Lane health</td>
+<td>Funnel · Edges · Loops</td>
+<td>where a lane's runs stop, skip and loop</td>
+<td>journals</td>
+</tr>
+<tr>
+<td>Failures</td>
+<td>Map · Trend · Heatmap</td>
+<td>which failure classes recur, and where they land</td>
+<td>the ledger</td>
+</tr>
+<tr>
+<td>Hotspots</td>
+<td>Ranking · Graph · Treemap</td>
+<td>which files make rebases conflict</td>
+<td>journals, trace records</td>
+</tr>
+<tr>
+<td>Tickets</td>
+<td>Radial · Layers · Checklist</td>
+<td>what one ticket's <code>R&lt;n&gt;</code> lines trace to</td>
+<td>a trace record</td>
+</tr>
+<tr>
+<td>Runs</td>
+<td>Table · Timeline · Matrix</td>
+<td>which house rules a run applied, and where</td>
+<td>journals, knowledge, the ledger</td>
+</tr>
+</tbody>
+</table>
+<p align="center">
+  <a target="_blank" rel="noopener noreferrer" href="images/screens/ticket-trace.png"><img src="images/screens/ticket-trace.png" alt="Insights, Tickets tab, Radial mode for ticket inv-03: the ticket at the centre, its run and its two requirement lines R1 and R2 on the inner ring, and on the rim the files they point at: R1 to two implementation files and a test file with two tests, R2 to docs/api.md" width="880" style="max-width: 100%;"></a>
+</p>
+<p>The ledger, trace and knowledge tabs need the central ticket-store layout (see
+<a href="#tickets-the-input-contract">Where tickets live</a>); with an in-repo <code>tickets/</code>
+store they stay empty.</p>
+<hr>
 <div class="markdown-heading"><h2 class="heading-element" id="observability-and-the-learning-loop">Observability and the learning loop</h2><a id="user-content-observability-and-the-learning-loop" class="anchor" aria-label="Permalink: Observability and the learning loop" href="#observability-and-the-learning-loop"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p align="center">
-  <svg role="img" aria-label="One run fanning out into three stores — journal.jsonl with 140 event types, spans and transcripts with every agent session, and the ledger of what the run taught the factory — with adw web as the live view and control surface over all of it" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 660" style="width:100%;max-width:880px;height:auto" font-family="Inter, system-ui, sans-serif">
-  <defs>
-    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
-      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
-      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
-      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
-    </marker>
-    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
-    </marker>
-    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
-    </marker>
-    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
-    </marker>
-    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
-    </marker>
-    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
-    </marker>
-    <style><![CDATA[
-      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
-      .sub   { font-size: 15px; fill: #E2E8F0; }
-      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
-      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
-      .powner{ font-size: 12px; }
-      .pill  { font-size: 12px; fill: #F1F5F9; }
-      .dbl   { font-size: 14px; fill: #FFFFFF; }
-      .cap   { font-size: 13px; fill: #E2E8F0; }
-      .lg    { font-size: 13px; fill: #F1F5F9; }
-      .tiny  { font-size: 11px; fill: #E2E8F0; }
-
-      /* Entrance choreography. Every element starts hidden and settles into its
-         final state with `forwards`, so the last frame IS the readable diagram.
-         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
-         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
-         block below is the fallback: it forces the settled state for anyone who
-         asks for less motion, and for any renderer that would not animate. */
-      .blk   { opacity: 0; transform: translateY(10px);
-               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
-      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
-      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
-               animation: draw 0.85s ease forwards; }
-      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
-               transform-origin: center;
-               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
-      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
-      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
-      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
-      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
-      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
-      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
-      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
-      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
-
-      @keyframes f      { to { opacity: 1; } }
-      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
-      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
-      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
-      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
-      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
-
-      @media (prefers-reduced-motion: reduce) {
-        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
-      }
-    ]]></style>
-  </defs>
-
-  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">Every run leaves evidence. Two readers close the loop.</text>
-  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">runs/&lt;runId&gt;/ is written by the engine &#8212; adw web and the ledger read it back</text>
-  <g class="blk a1">
-    <rect x="140" y="120" width="900" height="54" rx="12" fill="#0F172A" stroke="#475569" stroke-width="2"/>
-  <text filter="url(#tss)" class="psm" x="590" y="153" text-anchor="middle">one run &#8212; an ordered walk of nodes, bracketed by the engine</text>
-  </g>
-  <line class="ln a2" x1="590" y1="176" x2="220" y2="228" stroke="#475569" stroke-width="1.6"/>
-  <g class="blk a3">
-    <rect x="40" y="232" width="360" height="222" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname mono" x="62" y="268" fill="#FFFFFF">journal.jsonl</text>
-  <text filter="url(#tss)" class="tiny mono" x="62" y="290" fill="#38BDF8">the run history &#183; one JSON line per event</text>
-  <text filter="url(#tss)" class="tiny mono" x="62" y="318">run-start  node-start  node-end</text>
-  <text filter="url(#tss)" class="tiny mono" x="62" y="339">round  deadline  turn-ceiling</text>
-  <text filter="url(#tss)" class="tiny mono" x="62" y="360">route  gate-rerun  rebase</text>
-  <text filter="url(#tss)" class="tiny mono" x="62" y="381">pr-parked  pr-state  run-end</text>
-  <text filter="url(#tss)" class="tiny mono" x="62" y="402">&#8230; 140 event types in all</text>
-  <text filter="url(#tss)" class="tiny mono" x="62" y="423">just journal &lt;run-id&gt;</text>
-  </g>
-  <line class="ln a3" x1="590" y1="176" x2="590" y2="228" stroke="#475569" stroke-width="1.6"/>
-  <g class="blk a4">
-    <rect x="410" y="232" width="360" height="222" rx="14" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname mono" x="432" y="268" fill="#FFFFFF">spans/ &#183; transcripts/</text>
-  <text filter="url(#tss)" class="tiny mono" x="432" y="290" fill="#34D399">the second and third representations</text>
-  <text filter="url(#tss)" class="tiny mono" x="432" y="318">one OpenTelemetry span per node</text>
-  <text filter="url(#tss)" class="tiny mono" x="432" y="339">every agent session, verbatim</text>
-  <text filter="url(#tss)" class="tiny mono" x="432" y="360">the rendered prompt of every stage</text>
-  <text filter="url(#tss)" class="tiny mono" x="432" y="381">artifacts/ &#8212; what crossed each stage</text>
-  <text filter="url(#tss)" class="tiny mono" x="432" y="423">just usage &lt;run-id&gt;</text>
-  </g>
-  <line class="ln a4" x1="590" y1="176" x2="960" y2="228" stroke="#475569" stroke-width="1.6"/>
-  <g class="blk a5">
-    <rect x="780" y="232" width="360" height="222" rx="14" fill="#0F172A" stroke="#A78BFA" stroke-width="2"/>
-  <text filter="url(#tss)" class="pname mono" x="802" y="268" fill="#FFFFFF">ledger</text>
-  <text filter="url(#tss)" class="tiny mono" x="802" y="290" fill="#A78BFA">what the run taught the factory</text>
-  <text filter="url(#tss)" class="tiny mono" x="802" y="318">friction + learnings, per run</text>
-  <text filter="url(#tss)" class="tiny mono" x="802" y="339">written at run-end, per target</text>
-  <text filter="url(#tss)" class="tiny mono" x="802" y="360">adw retro &#8212; one run, judged</text>
-  <text filter="url(#tss)" class="tiny mono" x="802" y="381">adw improve &#8212; a prompt change,</text>
-  <text filter="url(#tss)" class="tiny mono" x="802" y="402">  filed as a new ticket</text>
-  <text filter="url(#tss)" class="tiny mono" x="802" y="423">adw learn triage</text>
-  </g>
-  <g class="pop a8">
-    <g class="pulse">    <rect x="240" y="488" width="700" height="92" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/></g>
-  <text filter="url(#tss)" class="pname mono" x="590" y="520" text-anchor="middle">adw web</text>
-  <text filter="url(#tss)" class="cap mono" x="590" y="544" text-anchor="middle">board &#183; backlog + dependency graph &#183; per-run gantt &#183; spend + headroom &#183; insights</text>
-  <text filter="url(#tss)" class="tiny mono" x="590" y="566" text-anchor="middle">reads runs/ and gh live over SSE &#183; 127.0.0.1 + token &#183; controls: pause, kill, retry &#8230;</text>
-  </g>
-  <g class="fade a10">
-  <text filter="url(#tss)" class="cap mono" x="590" y="620" text-anchor="middle">&#8220;what did run X do, and why&#8221; is answerable from artifacts alone &#8212; without rerunning anything.</text>
-  </g>
-</svg>
-
+  <a target="_blank" rel="noopener noreferrer" href="images/05_observability.svg"><img src="images/05_observability.svg" alt="One run fanning out into three stores — journal.jsonl with 140 event types, spans and transcripts with every agent session, and the ledger of what the run taught the factory — with adw web as the live view and control surface over all of it" width="880" style="max-width: 100%;"></a>
 </p>
 <p>Every run writes <code>runs/&lt;runId&gt;/</code>, where <code>runId</code> is <code>&lt;ticketId&gt;-&lt;epochMs&gt;</code>
 (post-PR rounds add <code>-ci-</code>, <code>-rebase-</code>, <code>-feedback-</code> or <code>-publish-</code>):</p>
@@ -2872,21 +1570,13 @@ highest-leverage files in the repo: they are where your standards live.</p>
 ├── tool-output/      over-budget tool outputs, kept whole while the agent sees a digest
 └── workspace/        the kept worktree (until the TTL sweep or adw clean)
 </code></pre>
-<p><strong><code>adw web</code></strong> (<code>just web</code>) is the live view: a Preact app served on 127.0.0.1 behind
-a token (per launch, or <code>ADW_WEB_TOKEN</code>). It reads <code>runs/</code> and <code>gh</code> live over SSE,
-and it has:</p>
-<ul>
-<li>a <strong>board</strong> of runs with cost, time and PR chips</li>
-<li>the <strong>backlog</strong>, with filters and a dependency graph</li>
-<li>a <strong>per-run view</strong> (gantt, ledger, journey) with per-node metrics</li>
-<li>
-<strong>spend and subscription-headroom</strong> panels per provider</li>
-<li>an <strong>Insights</strong> page</li>
-</ul>
-<p>Its only writes are operator controls: sync, pause, resume, kill, requeue, boost,
-continue, retry and auto-continue.</p>
+<p><strong><code>adw web</code></strong> reads all of it back: see <a href="#the-board-adw-web">The board</a>. Its only
+writes are operator controls: sync, pause, resume, kill, requeue, boost, continue,
+retry and auto-continue. <code>continue</code> and <code>retry</code> start runs.</p>
 <p><strong>The learning loop.</strong> At <code>run-end</code> the factory appends what went wrong (friction,
-failures, learnings) to a per-target ledger in the ticket store. On top of it:</p>
+failures, learnings) to a per-target ledger in the ticket store, when the store
+uses the central layout (<a href="#tickets-the-input-contract">Where tickets live</a>). On top
+of it:</p>
 <ul>
 <li>
 <code>adw retro &lt;runId&gt;</code> judges one run's transcript.</li>
@@ -2912,11 +1602,16 @@ hand-rolled <code>jq</code> usually does not.</p>
 <hr>
 <div class="markdown-heading"><h2 class="heading-element" id="command-reference">Command reference</h2><a id="user-content-command-reference" class="anchor" aria-label="Permalink: Command reference" href="#command-reference"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <pre><code>adw run      [--target] [--ticket &lt;id&gt;] [--isolation worktree|container|remote]
-             [--provider claude|codex] [--watch]
+             [--provider claude|codex] [--watch] [--gate-host local|&lt;host&gt;]
+             [--allow-behind] [--fresh]     # --fresh re-runs one ticket from the top
 adw init     [&lt;repo-path&gt;] [--name &lt;n&gt;] | --demo [&lt;dir&gt;]
 adw ticket   &lt;id&gt; | new &lt;target&gt; &lt;bug|feat|chore|manual|epic&gt; "&lt;title&gt;"
 adw status | clean | kill --ticket &lt;id&gt; | doctor | metrics
 adw pause | resume | continue | retry --ticket &lt;id&gt;
+adw boost    &lt;ticket-id&gt;                 # first in line for the next heavy slot
+adw auto-continue on|off [--target &lt;name&gt;]  # the per-target switch
+adw decisions                            # what waits for you: publish-ready, parked, red CI
+adw clean    --ttl [--dry-run] &lt;--target &lt;name&gt; | --all-targets&gt;
 adw publish  --ticket &lt;id&gt; [--regate]    # ship a blocked run whose gates were green
 adw sync     [--target &lt;name&gt; | --all-targets] [--dry-run | --rebase]
 adw schedule install | adw daemon [--once]
@@ -3039,14 +1734,33 @@ and wait for your request.</p>
 <td>Read <code>main</code>'s last result with <code>gh run list --workflow test-live-nightly.yml --branch main -L 1</code>. If it is red, a red PR <code>test-live</code> is pre-existing</td>
 </tr>
 <tr>
-<td><strong><code>just last-run</code> can name a file, not a run</strong></td>
-<td>It lists <code>runs/</code> newest first, and <code>runs/</code> also holds state files and probes. <code>just workspace</code> reads a file only container and remote runs write</td>
-<td>Pick the <code>&lt;ticketId&gt;-&lt;epochMs&gt;</code> entry from <code>just runs</code>, or open the run from the board</td>
+<td><strong><code>dispatch: "auto"</code> can stall on an unmet dependency</strong></td>
+<td>The drain takes the first queued ticket by priority and date without checking its <code>depends</code>. If that ticket waits on another, its <code>adw run</code> is refused (exit 2) and the next tick picks it again</td>
+<td>Keep tickets with open <code>depends</code> out of <code>queued</code> on auto targets, or dispatch by hand with <code>just next</code>
+</td>
 </tr>
 <tr>
-<td><strong>Trace and the decision oracle only record</strong></td>
-<td>The R-to-code trace map is journaled and feeds review, but never fails a run. The decision oracle is wired but consulted by no node</td>
-<td>Read them as measurements, not features</td>
+<td><strong>A <code>pr: "none"</code> run leaves its ticket <code>in-progress</code></strong></td>
+<td>Only <code>open-pr</code> moves a ticket to <code>in-review</code>. With no PR, nothing moves it on, and <code>adw run</code> and <code>adw retry</code> both refuse an <code>in-progress</code> ticket</td>
+<td>Merge or drop the branch yourself, then edit the ticket's <code>status:</code>
+</td>
+</tr>
+<tr>
+<td><strong>The in-repo ticket store has no ledger</strong></td>
+<td>The ledger, trace records and curated knowledge live beside the store's target directories, so they exist only when the store directory is named after its target</td>
+<td>Use a central store (<code>ticketsDir: "&lt;store&gt;/&lt;target&gt;"</code>) if you want the learning loop and the Insights panels</td>
+</tr>
+<tr>
+<td><strong>macOS gets less automation than Linux</strong></td>
+<td>
+<code>adw schedule install</code> on macOS runs <code>adw sync --probe</code> (no blocked sweep, no drain, 08:00 to midnight only). On Linux the timer runs <code>adw daemon --once</code>, which does both</td>
+<td>Run <code>adw daemon</code> yourself on a Mac if you want the sweep or <code>dispatch: "auto"</code>
+</td>
+</tr>
+<tr>
+<td><strong>Trace and the decision oracle mostly record</strong></td>
+<td>The R-to-code trace map never fails a run, but an untested requirement becomes a hard spec finding and can cost a review-fix round. The decision oracle is wired but consulted by no node</td>
+<td>Read the trace as a measurement with one lever; read the oracle as unbuilt</td>
 </tr>
 <tr>
 <td><strong>Routing is per target</strong></td>
@@ -3082,14 +1796,146 @@ and wait for your request.</p>
 <p><strong>Deliberately absent</strong>, so you know what to add:</p>
 <ul>
 <li>no router agent: lanes and models are picked by tables in code</li>
-<li>no agent that chooses the next ticket: <code>dispatch: "auto"</code> uses the same
-deterministic selection as <code>just next</code>
-</li>
+<li>no agent that chooses the next ticket: <code>dispatch: "auto"</code> picks by priority
+and date, in code</li>
 <li>no auto-merge</li>
 </ul>
 <p>By default the operator is the scheduler: one ticket per invocation, run to a
 terminal outcome. A target opts into <code>dispatch: "auto"</code> to let the daemon take one
 ticket per tick.</p>
+<hr>
+<div class="markdown-heading"><h2 class="heading-element" id="glossary">Glossary</h2><a id="user-content-glossary" class="anchor" aria-label="Permalink: Glossary" href="#glossary"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p>The words this README uses, in plain terms.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ADW</strong></td>
+<td>AI Developer Workflow: one run of a ticket through a lane</td>
+</tr>
+<tr>
+<td><strong>lane</strong></td>
+<td>the ordered node list a ticket's <code>type:</code> picks: <code>chore</code>, <code>feat</code> or <code>bug</code>
+</td>
+</tr>
+<tr>
+<td><strong>node</strong></td>
+<td>one step of a lane. A <em>deterministic</em> node is code and costs no tokens; an <em>agent</em> node is one fresh agent session</td>
+</tr>
+<tr>
+<td><strong>target</strong></td>
+<td>a repo the factory works on, described by <code>targets/&lt;name&gt;.json</code>
+</td>
+</tr>
+<tr>
+<td><strong>ticket store</strong></td>
+<td>the directory, often its own git repo, holding a target's ticket files</td>
+</tr>
+<tr>
+<td><strong>attempt</strong></td>
+<td>one run's record, appended to the ticket by the factory: run id, branch, outcome, PR, gears, round counters</td>
+</tr>
+<tr>
+<td><strong>gate</strong></td>
+<td>one of the target's own check commands (<code>lint</code>, <code>test</code>, …). Green gates define done</td>
+</tr>
+<tr>
+<td><strong>behavioral gate</strong></td>
+<td>a gate that runs behaviour (named <code>test</code> or <code>behavioral: true</code>); the red-first lanes need one</td>
+</tr>
+<tr>
+<td><strong>baseline</strong></td>
+<td>the gates measured on the untouched base before any agent runs</td>
+</tr>
+<tr>
+<td><strong>inherited red</strong></td>
+<td>a test already failing on the base, under the same name in the same gate. The run carries on and is told</td>
+</tr>
+<tr>
+<td><strong>clean red</strong></td>
+<td>a new test that fails for the reason the bug describes, before any fix exists</td>
+</tr>
+<tr>
+<td><strong>round</strong></td>
+<td>one pass through a bounded loop (repair, review-fix, revise). The bound is in code</td>
+</tr>
+<tr>
+<td><strong>fingerprint</strong></td>
+<td>a signature of which gates failed and how. Two repair rounds with the same one stop the loop</td>
+</tr>
+<tr>
+<td><strong>boundary</strong></td>
+<td>a node edge where a run can pause, and where a deferred run resumes</td>
+</tr>
+<tr>
+<td><strong>deferred</strong></td>
+<td>stopped for a reason that is not the work's fault (a load timeout, a usage limit). The ticket goes back to <code>queued</code>
+</td>
+</tr>
+<tr>
+<td><strong>capability-shaped</strong></td>
+<td>a block where the model fell short (exhausted loops, turn or context ceilings, an undone requirement). The next attempt starts that stage one gear up</td>
+</tr>
+<tr>
+<td><strong>gear</strong></td>
+<td>one rung of the G0–G5 ladder: a fixed provider, model and effort</td>
+</tr>
+<tr>
+<td><strong>finding</strong></td>
+<td>a reviewer's note. Only <em>hard</em> findings open a fix round; <em>judgement</em> findings are reported, and ride along once a round is open</td>
+</tr>
+<tr>
+<td><strong>lens finder</strong></td>
+<td>a read-only reviewer with one focus (logic, contracts or state) that joins on a deep diff</td>
+</tr>
+<tr>
+<td><strong>deep diff</strong></td>
+<td>a diff that touches risky paths or changes more than 400 lines</td>
+</tr>
+<tr>
+<td><strong>house rules</strong></td>
+<td>operator rules from curated knowledge packs, injected into prompts; a rule with a <code>check:</code> becomes a gate</td>
+</tr>
+<tr>
+<td><strong>ledger</strong></td>
+<td>per-run JSONL of failures, friction and facts, kept in the ticket store</td>
+</tr>
+<tr>
+<td><strong>trace record</strong></td>
+<td>a shipped ticket's map from <code>R&lt;n&gt;</code> lines to the code and tests that meet them</td>
+</tr>
+<tr>
+<td><strong>wave</strong></td>
+<td>a dependency layer in the backlog: wave 1 can run now, wave 2 after it</td>
+</tr>
+<tr>
+<td><strong>feature</strong></td>
+<td>a group of tickets, possibly across targets, named by <code>feature:</code> and listed in <code>specs/&lt;name&gt;/index.json</code>
+</td>
+</tr>
+<tr>
+<td><strong>host slot</strong></td>
+<td>a token for running a heavy gate; their number bounds how many suites run at once</td>
+</tr>
+<tr>
+<td><strong>gate host</strong></td>
+<td>an SSH machine that can run selected gates instead of this one</td>
+</tr>
+<tr>
+<td><strong>sync tick</strong></td>
+<td>the scheduled <code>adw sync</code> pass that settles open PRs</td>
+</tr>
+<tr>
+<td><strong>boost</strong></td>
+<td>a flag that puts a ticket first in line for the next heavy slot</td>
+</tr>
+</tbody>
+</table>
 <hr>
 <div class="markdown-heading"><h2 class="heading-element" id="repo-layout">Repo layout</h2><a id="user-content-repo-layout" class="anchor" aria-label="Permalink: Repo layout" href="#repo-layout"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <pre><code>src/
@@ -3112,6 +1958,7 @@ ticket per tick.</p>
 ├── sweep/              the blocked sweep: requeue and publish
 ├── gate-runner/        the compose sidecar that alone holds the docker socket
 ├── decision/           the decision-oracle port (wired, not consulted)
+├── decisions/          adw decisions: what waits for the operator (publish-ready, parked rebase, red CI, deferred twice)
 ├── ledger/ retro/ improve/ eval/ replay/   the learning loop and its evals
 ├── skills/             which skills reach the agents, per target and category
 ├── github/             gh adapters: PR state, CI verdict, PR feedback
@@ -3124,7 +1971,7 @@ specs/                  constitution · adw-readme-visuals (every other spec: th
 docs/specs/INDEX.md     a generated one-paragraph summary of every spec the code cites
 examples/adw-demo/      the demo target behind adw init --demo
 eval/                   the hold-out run set and incident fixtures
-images/                 the animated SVG diagrams above + generate.py
+images/                 the animated SVG diagrams above + generate.py; screens/ holds the board screenshots
 containers/             adw-agent (container isolation) · adw-gate (Linux test gate) · factory
                         (compose) · E2B template
 scripts/                run-metrics, shakedowns, probes, one-off backfills
@@ -3197,7 +2044,7 @@ really the constraint.</p>
 <hr>
 <p><em>Stay focused and keep building.</em></p>
 
-<p class="snapshot">A snapshot of the adw-factory README at commit dd06851f. The repository itself is private, so file paths are shown as text.</p>
+<p class="snapshot">A snapshot of the adw-factory README at commit 7dd5bb37. The repository itself is private, so file paths are shown as text.</p>
 </article>
 </body>
 </html>

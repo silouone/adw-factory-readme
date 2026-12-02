@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 704" width="1180" height="704" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
+      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
+      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
+      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
+      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
+      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
+      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
+    </marker>
+    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
+    </marker>
+    <style><![CDATA[
+      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
+      .sub   { font-size: 15px; fill: #E2E8F0; }
+      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
+      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
+      .powner{ font-size: 12px; }
+      .pill  { font-size: 12px; fill: #F1F5F9; }
+      .dbl   { font-size: 14px; fill: #FFFFFF; }
+      .cap   { font-size: 13px; fill: #E2E8F0; }
+      .lg    { font-size: 13px; fill: #F1F5F9; }
+      .tiny  { font-size: 11px; fill: #E2E8F0; }
+
+      /* Entrance choreography. Every element starts hidden and settles into its
+         final state with `forwards`, so the last frame IS the readable diagram.
+         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
+         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
+         block below is the fallback: it forces the settled state for anyone who
+         asks for less motion, and for any renderer that would not animate. */
+      .blk   { opacity: 0; transform: translateY(10px);
+               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
+      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
+      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
+               animation: draw 0.85s ease forwards; }
+      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
+               transform-origin: center;
+               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
+      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
+      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
+      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
+      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
+      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
+      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
+      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
+      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
+
+      @keyframes f      { to { opacity: 1; } }
+      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
+      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
+      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
+      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
+      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
+      }
+    ]]></style>
+  </defs>
+
+  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">Three lanes. A switch on <tspan class='mono'>type:</tspan>. No router agent.</text>
+  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">src/pipeline/lanes/{chore,feat,bug}.ts &#8212; the nodes: arrays are the authority</text>
+  <text filter="url(#tss)" class="tiny mono" x="192" y="126" text-anchor="middle" fill="#94A3B8">identical head</text>
+  <text filter="url(#tss)" class="tiny mono" x="1010" y="126" text-anchor="middle" fill="#94A3B8">identical tail</text>
+  <g class="blk a1">
+    <rect x="30" y="142" width="100" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname" x="80" y="182" text-anchor="middle">chore</text>
+  <text filter="url(#tss)" class="powner mono" x="80" y="202" text-anchor="middle" fill="#34D399">lane</text>
+  </g>
+  <g class="blk a1">
+    <rect x="140" y="142" width="104" height="80" rx="11" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="192" y="167" text-anchor="middle">dispatch</text>
+  <text filter="url(#tss)" class="psm" x="192" y="186" text-anchor="middle">provision</text>
+  <text filter="url(#tss)" class="psm" x="192" y="205" text-anchor="middle">baseline</text>
+  </g>
+  <g class="blk a2">
+    <rect x="262" y="142" width="150" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="337" y="178" text-anchor="middle">build</text>
+  <text filter="url(#tss)" class="powner mono" x="337" y="198" text-anchor="middle" fill="#38BDF8">agent</text>
+  </g>
+  <g class="blk a3">
+    <rect x="820" y="142" width="110" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="875" y="178" text-anchor="middle">gates</text>
+  <text filter="url(#tss)" class="powner mono" x="875" y="198" text-anchor="middle" fill="#FBBF24">repair &#8804;3</text>
+  </g>
+  <g class="blk a3">
+    <rect x="944" y="142" width="196" height="80" rx="11" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="1042" y="169" text-anchor="middle">review &#183; commit</text>
+  <text filter="url(#tss)" class="psm" x="1042" y="188" text-anchor="middle">rebase &#183; push</text>
+  <text filter="url(#tss)" class="psm" x="1042" y="207" text-anchor="middle">open-pr</text>
+  </g>
+  <g class="fade a4">
+  <text filter="url(#tss)" class="cap mono" x="262" y="244" fill="#E2E8F0">mechanical work, no judgment &#8212; one agent stage</text>
+  </g>
+  <line class="ln a1" x1="130" y1="182" x2="140" y2="182" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a1" x1="244" y1="182" x2="262" y2="182" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="fade a1" x1="412" y1="182" x2="820" y2="182" stroke="#334155" stroke-width="3" stroke-dasharray="5 8" stroke-linecap="round"/>
+  <line class="ln a1" x1="930" y1="182" x2="944" y2="182" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <g class="blk a5">
+    <rect x="30" y="302" width="100" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname" x="80" y="342" text-anchor="middle">feat</text>
+  <text filter="url(#tss)" class="powner mono" x="80" y="362" text-anchor="middle" fill="#38BDF8">lane</text>
+  </g>
+  <g class="blk a5">
+    <rect x="140" y="302" width="104" height="80" rx="11" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="192" y="327" text-anchor="middle">dispatch</text>
+  <text filter="url(#tss)" class="psm" x="192" y="346" text-anchor="middle">provision</text>
+  <text filter="url(#tss)" class="psm" x="192" y="365" text-anchor="middle">baseline</text>
+  </g>
+  <g class="blk a6">
+    <rect x="262" y="302" width="76" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="300" y="338" text-anchor="middle">plan</text>
+  <text filter="url(#tss)" class="powner mono" x="300" y="358" text-anchor="middle" fill="#38BDF8">agent</text>
+  </g>
+  <g class="blk a7">
+    <rect x="348" y="302" width="112" height="80" rx="11" fill="#0F172A" stroke="#FBBF24" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="404" y="338" text-anchor="middle">review-plan</text>
+  <text filter="url(#tss)" class="powner mono" x="404" y="358" text-anchor="middle" fill="#FBBF24">revise &#8804;1</text>
+  </g>
+  <g class="blk a7">
+    <rect x="470" y="302" width="104" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="522" y="338" text-anchor="middle">plan-edits</text>
+  <text filter="url(#tss)" class="powner mono" x="522" y="358" text-anchor="middle" fill="#34D399">deterministic</text>
+  </g>
+  <g class="blk a7">
+    <rect x="584" y="302" width="100" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="634" y="338" text-anchor="middle">build</text>
+  <text filter="url(#tss)" class="powner mono" x="634" y="358" text-anchor="middle" fill="#38BDF8">agent</text>
+  </g>
+  <g class="blk a7">
+    <rect x="694" y="302" width="100" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="744" y="338" text-anchor="middle">test</text>
+  <text filter="url(#tss)" class="powner mono" x="744" y="358" text-anchor="middle" fill="#38BDF8">agent</text>
+  </g>
+  <g class="blk a7">
+    <rect x="820" y="302" width="110" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="875" y="338" text-anchor="middle">gates</text>
+  <text filter="url(#tss)" class="powner mono" x="875" y="358" text-anchor="middle" fill="#FBBF24">repair &#8804;3</text>
+  </g>
+  <g class="blk a7">
+    <rect x="944" y="302" width="196" height="80" rx="11" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="1042" y="329" text-anchor="middle">review &#183; commit</text>
+  <text filter="url(#tss)" class="psm" x="1042" y="348" text-anchor="middle">rebase &#183; push</text>
+  <text filter="url(#tss)" class="psm" x="1042" y="367" text-anchor="middle">open-pr</text>
+  </g>
+  <g class="fade a8">
+  <text filter="url(#tss)" class="cap mono" x="262" y="404" fill="#E2E8F0">planner-led: plan, plan checked against every R-line, deterministic plan edits, tests-first build, coverage</text>
+  </g>
+  <line class="ln a5" x1="130" y1="342" x2="140" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a5" x1="244" y1="342" x2="262" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a5" x1="338" y1="342" x2="348" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a5" x1="460" y1="342" x2="470" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a5" x1="574" y1="342" x2="584" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a5" x1="684" y1="342" x2="694" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a5" x1="794" y1="342" x2="820" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a5" x1="930" y1="342" x2="944" y2="342" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <g class="blk a9">
+    <rect x="30" y="462" width="100" height="80" rx="11" fill="#0F172A" stroke="#F87171" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname" x="80" y="502" text-anchor="middle">bug</text>
+  <text filter="url(#tss)" class="powner mono" x="80" y="522" text-anchor="middle" fill="#F87171">lane</text>
+  </g>
+  <g class="blk a9">
+    <rect x="140" y="462" width="104" height="80" rx="11" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="192" y="487" text-anchor="middle">dispatch</text>
+  <text filter="url(#tss)" class="psm" x="192" y="506" text-anchor="middle">provision</text>
+  <text filter="url(#tss)" class="psm" x="192" y="525" text-anchor="middle">baseline</text>
+  </g>
+  <g class="blk a10">
+    <rect x="262" y="462" width="62" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="293" y="498" text-anchor="middle">plan</text>
+  <text filter="url(#tss)" class="powner mono" x="293" y="518" text-anchor="middle" fill="#38BDF8">agent</text>
+  </g>
+  <g class="blk a11">
+    <rect x="334" y="462" width="104" height="80" rx="11" fill="#0F172A" stroke="#FBBF24" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="386" y="498" text-anchor="middle">review-plan</text>
+  <text filter="url(#tss)" class="powner mono" x="386" y="518" text-anchor="middle" fill="#FBBF24">revise &#8804;1</text>
+  </g>
+  <g class="blk a11">
+    <rect x="448" y="462" width="132" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="514" y="498" text-anchor="middle">build-test-only</text>
+  <text filter="url(#tss)" class="powner mono" x="514" y="518" text-anchor="middle" fill="#38BDF8">agent</text>
+  </g>
+  <g class="blk a11">
+    <rect x="590" y="462" width="96" height="80" rx="11" fill="#0F172A" stroke="#FBBF24" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="638" y="498" text-anchor="middle">red-check</text>
+  <text filter="url(#tss)" class="powner mono" x="638" y="518" text-anchor="middle" fill="#FBBF24">revise &#8804;2</text>
+  </g>
+  <g class="blk a11">
+    <rect x="696" y="462" width="110" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="751" y="498" text-anchor="middle">build-fix</text>
+  <text filter="url(#tss)" class="powner mono" x="751" y="518" text-anchor="middle" fill="#38BDF8">fresh session</text>
+  </g>
+  <g class="blk a11">
+    <rect x="820" y="462" width="110" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="875" y="498" text-anchor="middle">gates</text>
+  <text filter="url(#tss)" class="powner mono" x="875" y="518" text-anchor="middle" fill="#FBBF24">repair &#8804;3</text>
+  </g>
+  <g class="blk a11">
+    <rect x="944" y="462" width="196" height="80" rx="11" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="1042" y="489" text-anchor="middle">review &#183; commit</text>
+  <text filter="url(#tss)" class="psm" x="1042" y="508" text-anchor="middle">rebase &#183; push</text>
+  <text filter="url(#tss)" class="psm" x="1042" y="527" text-anchor="middle">open-pr</text>
+  </g>
+  <g class="fade a12">
+  <text filter="url(#tss)" class="cap mono" x="262" y="564" fill="#E2E8F0">machine-enforced red-first &#8212; the rigor showcase</text>
+  </g>
+  <line class="ln a9" x1="130" y1="502" x2="140" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a9" x1="244" y1="502" x2="262" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a9" x1="324" y1="502" x2="334" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a9" x1="438" y1="502" x2="448" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a9" x1="580" y1="502" x2="590" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a9" x1="686" y1="502" x2="696" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a9" x1="806" y1="502" x2="820" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <line class="ln a9" x1="930" y1="502" x2="944" y2="502" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  <g class="fade a14">
+    <rect x="30" y="590" width="1110" height="90" rx="10" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+  <text filter="url(#tss)" class="cap mono" x="50" y="616">every agent stage is a FRESH session, preceded by a deterministic assemble node that renders its prompt.</text>
+  <text filter="url(#tss)" class="cap mono" x="50" y="640">no session crosses a stage: agents hand off files in .adw/artifacts/, code hands its verdicts to the next prompt.</text>
+  <text filter="url(#tss)" class="cap mono" x="50" y="664">feat and bug: at the review cap, the reviewer can send the ticket back to plan once (rethink).</text>
+  </g>
+</svg>

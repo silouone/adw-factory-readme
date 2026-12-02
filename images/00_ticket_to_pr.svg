@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" width="1180" height="640" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
+      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
+      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
+      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
+      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
+      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
+      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
+    </marker>
+    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
+    </marker>
+    <style><![CDATA[
+      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
+      .sub   { font-size: 15px; fill: #E2E8F0; }
+      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
+      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
+      .powner{ font-size: 12px; }
+      .pill  { font-size: 12px; fill: #F1F5F9; }
+      .dbl   { font-size: 14px; fill: #FFFFFF; }
+      .cap   { font-size: 13px; fill: #E2E8F0; }
+      .lg    { font-size: 13px; fill: #F1F5F9; }
+      .tiny  { font-size: 11px; fill: #E2E8F0; }
+
+      /* Entrance choreography. Every element starts hidden and settles into its
+         final state with `forwards`, so the last frame IS the readable diagram.
+         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
+         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
+         block below is the fallback: it forces the settled state for anyone who
+         asks for less motion, and for any renderer that would not animate. */
+      .blk   { opacity: 0; transform: translateY(10px);
+               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
+      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
+      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
+               animation: draw 0.85s ease forwards; }
+      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
+               transform-origin: center;
+               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
+      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
+      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
+      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
+      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
+      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
+      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
+      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
+      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
+
+      @keyframes f      { to { opacity: 1; } }
+      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
+      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
+      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
+      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
+      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
+      }
+    ]]></style>
+  </defs>
+
+  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">Humans at the two ends. Never the middle.</text>
+  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">just run &lt;ticket-id&gt;</text>
+  <g class="fade a05">
+    <rect x="246" y="132" width="708" height="300" rx="16" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text filter="url(#tss)" class="cap mono" x="258" y="126">src/pipeline/engine.ts &#8212; deterministic control plane, zero human turns</text>
+  </g>
+  <line class="ln a1" x1="262" y1="322" x2="938" y2="322" stroke="#475569" stroke-width="9" stroke-linecap="round"/>
+  <g class="blk a1">
+    <rect x="36" y="282" width="186" height="80" rx="12" fill="#0F172A" stroke="#A78BFA" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname" x="129" y="314" text-anchor="middle">ticket .md</text>
+  <text filter="url(#tss)" class="powner mono" x="129" y="338" text-anchor="middle" fill="#A78BFA">operator writes</text>
+    <line x1="224" y1="322" x2="244" y2="322" stroke="#A78BFA" stroke-width="2" marker-end="url(#av)"/>
+  </g>
+  <g class="blk a2">
+    <rect x="262" y="282" width="106" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname" x="315" y="312" text-anchor="middle">dispatch</text>
+  <text filter="url(#tss)" class="pname" x="315" y="334" text-anchor="middle">baseline</text>
+    <rect x="262" y="374" width="106" height="26" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+  <text filter="url(#tss)" class="pill mono" x="315" y="392" text-anchor="middle">lock&#183;base</text>
+  </g>
+  <g class="blk a3">
+    <rect x="376" y="282" width="106" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname" x="429" y="318" text-anchor="middle">plan&#183;build</text>
+  <text filter="url(#tss)" class="powner mono" x="429" y="340" text-anchor="middle" fill="#38BDF8">agents</text>
+    <rect x="376" y="374" width="106" height="26" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+  <text filter="url(#tss)" class="pill mono" x="429" y="392" text-anchor="middle">1&#8211;4 per lane</text>
+  </g>
+  <g class="blk a4">
+    <rect x="490" y="282" width="106" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname" x="543" y="318" text-anchor="middle">gates</text>
+  <text filter="url(#tss)" class="powner mono" x="543" y="340" text-anchor="middle" fill="#34D399">target cmds</text>
+    <rect x="490" y="374" width="106" height="26" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+  <text filter="url(#tss)" class="pill mono" x="543" y="392" text-anchor="middle">lint&#183;test&#8230;</text>
+  </g>
+  <g class="blk a5">
+    <rect x="604" y="282" width="106" height="80" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname" x="657" y="318" text-anchor="middle">review</text>
+  <text filter="url(#tss)" class="powner mono" x="657" y="340" text-anchor="middle" fill="#38BDF8">multi-axis</text>
+    <rect x="604" y="374" width="106" height="26" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+  <text filter="url(#tss)" class="pill mono" x="657" y="392" text-anchor="middle">read-only</text>
+  </g>
+  <g class="blk a6">
+    <rect x="718" y="282" width="106" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname" x="771" y="312" text-anchor="middle">rebase</text>
+  <text filter="url(#tss)" class="pname" x="771" y="334" text-anchor="middle">push</text>
+    <rect x="718" y="374" width="106" height="26" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+  <text filter="url(#tss)" class="pill mono" x="771" y="392" text-anchor="middle">onto new base</text>
+  </g>
+  <g class="blk a7">
+    <rect x="832" y="282" width="106" height="80" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname" x="885" y="318" text-anchor="middle">open-pr</text>
+  <text filter="url(#tss)" class="powner mono" x="885" y="340" text-anchor="middle" fill="#34D399">gh</text>
+    <rect x="832" y="374" width="106" height="26" rx="7" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+  <text filter="url(#tss)" class="pill mono" x="885" y="392" text-anchor="middle">ready / draft</text>
+  </g>
+  <g class="fade a8">
+    <rect x="490" y="166" width="106" height="56" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="543" y="190" text-anchor="middle">repair</text>
+  <text filter="url(#tss)" class="powner mono" x="543" y="210" text-anchor="middle" fill="#FBBF24">&#8804;3 rounds</text>
+    <path d="M520,278 L520,226" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
+    <path d="M566,226 L566,278" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
+  </g>
+  <g class="fade a9">
+    <rect x="604" y="166" width="106" height="56" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="657" y="190" text-anchor="middle">review-fix</text>
+  <text filter="url(#tss)" class="powner mono" x="657" y="210" text-anchor="middle" fill="#FBBF24">&#8804;2 rounds</text>
+    <path d="M634,278 L634,226" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
+    <path d="M680,226 L680,278" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#am)"/>
+  </g>
+  <g class="blk a10">
+    <line x1="956" y1="322" x2="976" y2="322" stroke="#A78BFA" stroke-width="2" marker-end="url(#av)"/>
+    <rect x="980" y="282" width="164" height="80" rx="12" fill="#0F172A" stroke="#A78BFA" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname" x="1062" y="314" text-anchor="middle">pull request</text>
+  <text filter="url(#tss)" class="powner mono" x="1062" y="338" text-anchor="middle" fill="#A78BFA">operator merges</text>
+  </g>
+  <g fill="none" stroke="#94A3B8" stroke-width="1.4">
+    <path class="ln a10" d="M315,404 L315,462"/>
+    <path class="ln a11" d="M429,404 L429,462"/>
+    <path class="ln a12" d="M543,404 L543,462"/>
+    <path class="ln a13" d="M657,404 L657,462"/>
+    <path class="ln a13" d="M771,404 L771,462"/>
+    <path class="ln a13" d="M885,404 L885,462"/>
+    <path class="ln a13" d="M315,462 L885,462"/>
+    <path class="ln a14" d="M600,462 L600,482" stroke-width="2" marker-end="url(#ag)"/>
+  </g>
+  <g class="pop a15">
+    <g class="pulse">    <rect x="270" y="486" width="660" height="66" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/></g>
+  <text filter="url(#tss)" class="dbl mono" x="600" y="514" text-anchor="middle">runs/&lt;runId&gt;/ &#8212; journal.jsonl &#183; spans/ &#183; transcripts/ &#183; artifacts/</text>
+  <text filter="url(#tss)" class="cap mono" x="600" y="537" text-anchor="middle">the engine brackets every node &#8212; a node cannot execute unjournaled</text>
+  </g>
+  <g class="fade a16">
+    <rect x="36" y="590" width="14" height="14" rx="4" fill="#0F172A" stroke="#A78BFA" stroke-width="2"/>
+  <text filter="url(#tss)" class="lg mono" x="60" y="602">human</text>
+    <rect x="146" y="590" width="14" height="14" rx="4" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="lg mono" x="170" y="602">deterministic node</text>
+    <rect x="340" y="590" width="14" height="14" rx="4" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="lg mono" x="364" y="602">agent node</text>
+    <rect x="480" y="590" width="14" height="14" rx="4" fill="#0F172A" stroke="#FBBF24" stroke-width="2"/>
+  <text filter="url(#tss)" class="lg mono" x="504" y="602">bounded loop</text>
+  <text filter="url(#tss)" class="lg" x="1144" y="602" text-anchor="end">outcome: green &#183; blocked &#183; deferred &#183; outage &#183; skipped</text>
+  </g>
+</svg>

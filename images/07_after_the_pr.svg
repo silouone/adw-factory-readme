@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 800" width="1180" height="800" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
+      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
+      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
+      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
+      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
+      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
+      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
+    </marker>
+    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
+    </marker>
+    <style><![CDATA[
+      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
+      .sub   { font-size: 15px; fill: #E2E8F0; }
+      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
+      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
+      .powner{ font-size: 12px; }
+      .pill  { font-size: 12px; fill: #F1F5F9; }
+      .dbl   { font-size: 14px; fill: #FFFFFF; }
+      .cap   { font-size: 13px; fill: #E2E8F0; }
+      .lg    { font-size: 13px; fill: #F1F5F9; }
+      .tiny  { font-size: 11px; fill: #E2E8F0; }
+
+      /* Entrance choreography. Every element starts hidden and settles into its
+         final state with `forwards`, so the last frame IS the readable diagram.
+         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
+         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
+         block below is the fallback: it forces the settled state for anyone who
+         asks for less motion, and for any renderer that would not animate. */
+      .blk   { opacity: 0; transform: translateY(10px);
+               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
+      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
+      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
+               animation: draw 0.85s ease forwards; }
+      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
+               transform-origin: center;
+               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
+      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
+      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
+      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
+      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
+      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
+      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
+      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
+      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
+
+      @keyframes f      { to { opacity: 1; } }
+      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
+      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
+      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
+      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
+      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
+      }
+    ]]></style>
+  </defs>
+
+  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">An open PR is still the factory&#8217;s problem.</text>
+  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">src/pipeline/nodes/sync-pr-state.ts &#8212; reads gh, moves the ticket, never merges</text>
+  <g class="blk a1">
+    <rect x="36" y="280" width="214" height="112" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="143" y="312" text-anchor="middle">adw sync --rebase</text>
+  <text filter="url(#tss)" class="tiny mono" x="143" y="336" text-anchor="middle">the 60 s tick, or by hand</text>
+  <text filter="url(#tss)" class="tiny mono" x="143" y="356" text-anchor="middle">all targets</text>
+  <text filter="url(#tss)" class="tiny mono" x="143" y="378" text-anchor="middle" fill="#34D399">rebase + feedback rounds</text>
+  </g>
+  <g class="blk a2">
+    <rect x="36" y="430" width="214" height="112" rx="12" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm mono" x="143" y="462" text-anchor="middle">adw run</text>
+  <text filter="url(#tss)" class="tiny mono" x="143" y="486" text-anchor="middle">before it picks a ticket,</text>
+  <text filter="url(#tss)" class="tiny mono" x="143" y="506" text-anchor="middle">it settles every open PR</text>
+  <text filter="url(#tss)" class="tiny mono" x="143" y="528" text-anchor="middle" fill="#34D399">CI hook only</text>
+  </g>
+  <g class="fade a3">
+    <path d="M252,336 C276,336 270,409 290,409" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
+    <path d="M252,486 C276,486 270,429 290,429" fill="none" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
+  </g>
+  <g class="pop a4">
+    <rect x="294" y="365" width="170" height="108" rx="12" fill="#0F172A" stroke="#A78BFA" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname" x="379" y="399" text-anchor="middle">open PR</text>
+  <text filter="url(#tss)" class="powner mono" x="379" y="423" text-anchor="middle" fill="#A78BFA">ticket in-review</text>
+  <text filter="url(#tss)" class="tiny mono" x="379" y="449" text-anchor="middle">operator reviews</text>
+  </g>
+  <g class="fade a5">
+    <path d="M466,419 C500,419 490,164 516,164" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
+  </g>
+  <g class="blk a5">
+    <rect x="520" y="148" width="164" height="32" rx="8" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
+  <text filter="url(#tss)" class="pill mono" x="602" y="169" text-anchor="middle" fill="#34D399">merged</text>
+    <line x1="686" y1="164" x2="706" y2="164" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
+    <rect x="710" y="138" width="168" height="52" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="794" y="170" text-anchor="middle">ticket done</text>
+  <text filter="url(#tss)" class="tiny mono" x="894" y="158">pr-state lands in the</text>
+  <text filter="url(#tss)" class="tiny mono" x="894" y="178">producing run&#8217;s journal</text>
+  </g>
+  <g class="fade a7">
+    <path d="M466,419 C500,419 490,266 516,266" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
+  </g>
+  <g class="blk a7">
+    <rect x="520" y="250" width="164" height="32" rx="8" fill="#0F172A" stroke="#F87171" stroke-width="1.6"/>
+  <text filter="url(#tss)" class="pill mono" x="602" y="271" text-anchor="middle" fill="#F87171">closed</text>
+    <line x1="686" y1="266" x2="706" y2="266" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
+    <rect x="710" y="240" width="168" height="52" rx="11" fill="#0F172A" stroke="#F87171" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="794" y="272" text-anchor="middle">ticket rejected</text>
+  <text filter="url(#tss)" class="tiny mono" x="894" y="260">the review feedback</text>
+  <text filter="url(#tss)" class="tiny mono" x="894" y="280">is recorded with it</text>
+  </g>
+  <g class="fade a9">
+    <path d="M466,419 C500,419 490,368 516,368" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
+  </g>
+  <g class="blk a9">
+    <rect x="520" y="352" width="164" height="32" rx="8" fill="#0F172A" stroke="#FBBF24" stroke-width="1.6"/>
+  <text filter="url(#tss)" class="pill mono" x="602" y="373" text-anchor="middle" fill="#FBBF24">CI red</text>
+    <line x1="686" y1="368" x2="706" y2="368" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
+    <rect x="710" y="342" width="168" height="52" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="794" y="374" text-anchor="middle">ci-round</text>
+  <text filter="url(#tss)" class="tiny mono" x="894" y="362">ci-repair &#183; gates &#183; push</text>
+  <text filter="url(#tss)" class="tiny mono" x="894" y="382">&#8804;1 per attempt, then blocked</text>
+  </g>
+  <g class="fade a11">
+    <path d="M466,419 C500,419 490,470 516,470" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
+  </g>
+  <g class="blk a11">
+    <rect x="520" y="454" width="164" height="32" rx="8" fill="#0F172A" stroke="#FBBF24" stroke-width="1.6"/>
+  <text filter="url(#tss)" class="pill mono" x="602" y="475" text-anchor="middle" fill="#FBBF24">conflict / behind</text>
+    <line x1="686" y1="470" x2="706" y2="470" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
+    <rect x="710" y="444" width="168" height="52" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="794" y="476" text-anchor="middle">rebase-round</text>
+  <text filter="url(#tss)" class="tiny mono" x="894" y="464">resolve &#8804;1 per base sha, &#8804;3 per run</text>
+  <text filter="url(#tss)" class="tiny mono" x="894" y="484">push --force-with-lease, or park</text>
+  </g>
+  <g class="fade a13">
+    <path d="M466,419 C500,419 490,572 516,572" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
+  </g>
+  <g class="blk a13">
+    <rect x="520" y="556" width="164" height="32" rx="8" fill="#0F172A" stroke="#A78BFA" stroke-width="1.6"/>
+  <text filter="url(#tss)" class="pill mono" x="602" y="577" text-anchor="middle" fill="#A78BFA">new comments</text>
+    <line x1="686" y1="572" x2="706" y2="572" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
+    <rect x="710" y="546" width="168" height="52" rx="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="794" y="578" text-anchor="middle">feedback-round</text>
+  <text filter="url(#tss)" class="tiny mono" x="894" y="566">agent &#183; gates &#183; lease push</text>
+  <text filter="url(#tss)" class="tiny mono" x="894" y="586">one reply per comment &#183; never blocks</text>
+  </g>
+  <g class="fade a15">
+    <path d="M466,419 C500,419 490,674 516,674" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#ag)"/>
+  </g>
+  <g class="blk a15">
+    <rect x="520" y="658" width="164" height="32" rx="8" fill="#0F172A" stroke="#A78BFA" stroke-width="1.6"/>
+  <text filter="url(#tss)" class="pill mono" x="602" y="679" text-anchor="middle" fill="#A78BFA">blocked, merged</text>
+    <line x1="686" y1="674" x2="706" y2="674" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ag)"/>
+    <rect x="710" y="648" width="168" height="52" rx="11" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="794" y="680" text-anchor="middle">ticket done</text>
+  <text filter="url(#tss)" class="tiny mono" x="894" y="668">a hand-published PR</text>
+  <text filter="url(#tss)" class="tiny mono" x="894" y="688">reconciles its ticket</text>
+  </g>
+  <g class="fade a16">
+  <text filter="url(#tss)" class="cap mono" x="590" y="746" text-anchor="middle">the factory never merges, approves or closes its own pull requests &#8212; merging is the second human turn.</text>
+  <text filter="url(#tss)" class="tiny mono" x="590" y="770" text-anchor="middle">a parked PR is a draft labelled adw:needs-rebase; the next rebase tick that succeeds un-parks it.</text>
+  </g>
+</svg>

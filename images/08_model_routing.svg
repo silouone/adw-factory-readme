@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 780" width="1180" height="780" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
+      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
+      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
+      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
+      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
+      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
+      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
+    </marker>
+    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
+    </marker>
+    <style><![CDATA[
+      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
+      .sub   { font-size: 15px; fill: #E2E8F0; }
+      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
+      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
+      .powner{ font-size: 12px; }
+      .pill  { font-size: 12px; fill: #F1F5F9; }
+      .dbl   { font-size: 14px; fill: #FFFFFF; }
+      .cap   { font-size: 13px; fill: #E2E8F0; }
+      .lg    { font-size: 13px; fill: #F1F5F9; }
+      .tiny  { font-size: 11px; fill: #E2E8F0; }
+
+      /* Entrance choreography. Every element starts hidden and settles into its
+         final state with `forwards`, so the last frame IS the readable diagram.
+         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
+         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
+         block below is the fallback: it forces the settled state for anyone who
+         asks for less motion, and for any renderer that would not animate. */
+      .blk   { opacity: 0; transform: translateY(10px);
+               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
+      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
+      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
+               animation: draw 0.85s ease forwards; }
+      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
+               transform-origin: center;
+               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
+      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
+      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
+      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
+      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
+      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
+      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
+      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
+      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
+
+      @keyframes f      { to { opacity: 1; } }
+      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
+      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
+      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
+      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
+      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
+      }
+    ]]></style>
+  </defs>
+
+  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">The model is a table, not an agent.</text>
+  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">routing: live &#8212; src/pipeline/router.ts picks a gear per lane and stage</text>
+  <g class="pop a1">
+    <g class="pulse">    <rect x="40" y="118" width="200" height="34" rx="9" fill="#0F172A" stroke="#34D399" stroke-width="2"/></g>
+  <text filter="url(#tss)" class="dbl mono" x="140" y="140" text-anchor="middle" fill="#34D399">routing: live</text>
+  </g>
+  <g class="fade a1">
+  <text filter="url(#tss)" class="pname mono" x="444" y="142" text-anchor="middle">chore</text>
+  <text filter="url(#tss)" class="pname mono" x="716" y="142" text-anchor="middle">feat</text>
+  <text filter="url(#tss)" class="pname mono" x="988" y="142" text-anchor="middle">bug</text>
+  </g>
+  <g class="blk a2">
+  <text filter="url(#tss)" class="psm" x="40" y="193">plan</text>
+  <text filter="url(#tss)" class="cap mono" x="444" y="193" text-anchor="middle">&#8212;</text>
+    <rect x="588" y="166" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="602" y="192" fill="#FFFFFF">G3 &#183; Opus 5.5 high</text>
+    <rect x="860" y="166" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="874" y="192" fill="#FFFFFF">G3 &#183; Opus 5.5 high</text>
+  </g>
+  <g class="blk a3">
+  <text filter="url(#tss)" class="psm" x="40" y="243">build &#183; build-test-only</text>
+    <rect x="316" y="216" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="330" y="242" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
+    <rect x="588" y="216" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="602" y="242" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
+    <rect x="860" y="216" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="874" y="242" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
+  </g>
+  <g class="blk a4">
+  <text filter="url(#tss)" class="psm" x="40" y="293">test</text>
+  <text filter="url(#tss)" class="cap mono" x="444" y="293" text-anchor="middle">&#8212;</text>
+    <rect x="588" y="266" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="602" y="292" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
+  <text filter="url(#tss)" class="cap mono" x="988" y="293" text-anchor="middle">&#8212;</text>
+  </g>
+  <g class="blk a5">
+  <text filter="url(#tss)" class="psm" x="40" y="343">build-fix</text>
+  <text filter="url(#tss)" class="cap mono" x="444" y="343" text-anchor="middle">&#8212;</text>
+  <text filter="url(#tss)" class="cap mono" x="716" y="343" text-anchor="middle">&#8212;</text>
+    <rect x="860" y="316" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="874" y="342" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
+  </g>
+  <g class="blk a6">
+  <text filter="url(#tss)" class="psm" x="40" y="393">revise-test-only</text>
+  <text filter="url(#tss)" class="cap mono" x="444" y="393" text-anchor="middle">&#8212;</text>
+  <text filter="url(#tss)" class="cap mono" x="716" y="393" text-anchor="middle">&#8212;</text>
+    <rect x="860" y="366" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="874" y="385" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
+  <text filter="url(#tss)" class="tiny mono" x="874" y="401" fill="#FBBF24">round 2 runs G2</text>
+  </g>
+  <g class="blk a7">
+  <text filter="url(#tss)" class="psm" x="40" y="443">repair</text>
+    <rect x="316" y="416" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="330" y="435" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
+  <text filter="url(#tss)" class="tiny mono" x="330" y="451" fill="#FBBF24">round 3 runs G2</text>
+    <rect x="588" y="416" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="602" y="435" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
+  <text filter="url(#tss)" class="tiny mono" x="602" y="451" fill="#FBBF24">round 3 runs G2</text>
+    <rect x="860" y="416" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="874" y="435" fill="#FFFFFF">G1 &#183; Sonnet 5.5 medium</text>
+  <text filter="url(#tss)" class="tiny mono" x="874" y="451" fill="#FBBF24">round 3 runs G2</text>
+  </g>
+  <g class="blk a8">
+  <text filter="url(#tss)" class="psm" x="40" y="493">review-standards &#183; spec</text>
+    <rect x="316" y="466" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="330" y="492" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
+    <rect x="588" y="466" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="602" y="492" fill="#FFFFFF">G3 &#183; Opus 5.5 high</text>
+    <rect x="860" y="466" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="874" y="492" fill="#FFFFFF">G3 &#183; Opus 5.5 high</text>
+  </g>
+  <g class="blk a9">
+  <text filter="url(#tss)" class="psm" x="40" y="543">review-fix</text>
+    <rect x="316" y="516" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="330" y="535" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
+  <text filter="url(#tss)" class="tiny mono" x="330" y="551" fill="#FBBF24">round 2 runs G3</text>
+    <rect x="588" y="516" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="602" y="535" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
+  <text filter="url(#tss)" class="tiny mono" x="602" y="551" fill="#FBBF24">round 2 runs G3</text>
+    <rect x="860" y="516" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="874" y="535" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
+  <text filter="url(#tss)" class="tiny mono" x="874" y="551" fill="#FBBF24">round 2 runs G3</text>
+  </g>
+  <g class="blk a10">
+  <text filter="url(#tss)" class="psm" x="40" y="593">ci-repair &#183; rebase-resolve</text>
+    <rect x="316" y="566" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="330" y="592" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
+    <rect x="588" y="566" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="602" y="592" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
+    <rect x="860" y="566" width="256" height="42" rx="9" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="powner mono" x="874" y="592" fill="#FFFFFF">G2 &#183; Sonnet 5.5 high</text>
+  </g>
+  <g class="fade a12">
+    <rect x="40" y="628" width="1100" height="132" rx="10" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+  <text filter="url(#tss)" class="cap mono" x="60" y="656">ladder: G0/G0+ Haiku 4.5 &#183; G1/G2 Sonnet 5.5 medium/high &#183; G3/G4 Opus 5.5 high/xhigh &#183; G5 Fable 5.1 &#8212; Codex: luna/terra &#183; sol &#183; astra</text>
+  <text filter="url(#tss)" class="cap mono" x="60" y="680" fill="#FBBF24">floors, feat and bug: plan and both reviewers never below G3; the build family never below G0+</text>
+  <text filter="url(#tss)" class="cap mono" x="60" y="704">a ticket&#8217;s agents.&lt;stage&gt; pin is absolute: no floor, no escalation &#183; a capability-shaped block starts that stage one gear up next attempt</text>
+  <text filter="url(#tss)" class="cap mono" x="60" y="728">routing: off (the default) keeps the G2 default; shadow journals this plan without acting on it</text>
+  <text filter="url(#tss)" class="tiny mono" x="60" y="748">routingSize: live lets the ticket&#8217;s size or complexity: extreme pick the small, large or extreme column</text>
+  </g>
+</svg>

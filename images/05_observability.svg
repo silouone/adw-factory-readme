@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 660" width="1180" height="660" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <filter id="ts" x="-50%" y="-50%" width="200%" height="200%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="0.6" result="thick"/>
+      <feGaussianBlur in="thick" stdDeviation="2.2" result="blur"/>
+      <feFlood flood-color="#000000" flood-opacity="0.95" result="flood"/>
+      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="tss" x="-60%" y="-60%" width="220%" height="220%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.15" result="thick"/>
+      <feGaussianBlur in="thick" stdDeviation="0.9" result="blur"/>
+      <feFlood flood-color="#000000" flood-opacity="1" result="flood"/>
+      <feComposite in="flood" in2="blur" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E2E8F0"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#A78BFA"/>
+    </marker>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F87171"/>
+    </marker>
+    <marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/>
+    </marker>
+    <style><![CDATA[
+      .title { font-weight: 700; font-size: 32px; fill: #FFFFFF; letter-spacing: -0.5px; }
+      .sub   { font-size: 15px; fill: #E2E8F0; }
+      .mono  { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      .pname { font-weight: 700; font-size: 16px; fill: #FFFFFF; }
+      .psm   { font-weight: 700; font-size: 14px; fill: #FFFFFF; }
+      .powner{ font-size: 12px; }
+      .pill  { font-size: 12px; fill: #F1F5F9; }
+      .dbl   { font-size: 14px; fill: #FFFFFF; }
+      .cap   { font-size: 13px; fill: #E2E8F0; }
+      .lg    { font-size: 13px; fill: #F1F5F9; }
+      .tiny  { font-size: 11px; fill: #E2E8F0; }
+
+      /* Entrance choreography. Every element starts hidden and settles into its
+         final state with `forwards`, so the last frame IS the readable diagram.
+         Only `.pulse` / `.pulsew` loop. Verified rendering on github.com, which
+         runs CSS animation inside an <img>-referenced SVG. The reduced-motion
+         block below is the fallback: it forces the settled state for anyone who
+         asks for less motion, and for any renderer that would not animate. */
+      .blk   { opacity: 0; transform: translateY(10px);
+               animation: rise 0.45s cubic-bezier(.2,.8,.3,1) forwards; }
+      .fade  { opacity: 0; animation: f 0.5s ease forwards; }
+      .ln    { opacity: 0; stroke-dasharray: 1200; stroke-dashoffset: 1200;
+               animation: draw 0.85s ease forwards; }
+      .pop   { opacity: 0; transform: scale(.92); transform-box: fill-box;
+               transform-origin: center;
+               animation: popin 0.5s cubic-bezier(.2,.9,.3,1.4) forwards; }
+      .a05{animation-delay:.05s} .a1{animation-delay:.15s} .a2{animation-delay:.3s}
+      .a3{animation-delay:.45s}  .a4{animation-delay:.6s}  .a5{animation-delay:.75s}
+      .a6{animation-delay:.9s}   .a7{animation-delay:1.05s} .a8{animation-delay:1.2s}
+      .a9{animation-delay:1.35s} .a10{animation-delay:1.5s} .a11{animation-delay:1.65s}
+      .a12{animation-delay:1.8s} .a13{animation-delay:1.95s} .a14{animation-delay:2.1s}
+      .a15{animation-delay:2.25s} .a16{animation-delay:2.4s}
+      .pulse { animation: gl 2.4s ease-in-out 2.9s infinite; }
+      .pulsew{ animation: glw 2.4s ease-in-out 2.9s infinite; }
+
+      @keyframes f      { to { opacity: 1; } }
+      @keyframes rise   { to { opacity: 1; transform: translateY(0); } }
+      @keyframes draw   { 0% { opacity: 0; } 100% { opacity: .8; stroke-dashoffset: 0; } }
+      @keyframes popin  { to { opacity: 1; transform: scale(1); } }
+      @keyframes gl  { 0%,100%{ filter: drop-shadow(0 0 2px rgba(56,189,248,.25)); } 50%{ filter: drop-shadow(0 0 9px rgba(56,189,248,.7)); } }
+      @keyframes glw { 0%,100%{ filter: drop-shadow(0 0 2px rgba(248,113,113,.25)); } 50%{ filter: drop-shadow(0 0 10px rgba(248,113,113,.75)); } }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { opacity: 1 !important; animation: none !important; transform: none !important; stroke-dashoffset: 0 !important; }
+      }
+    ]]></style>
+  </defs>
+
+  <text filter="url(#ts)" class="title" x="590" y="50" text-anchor="middle">Every run leaves evidence. Two readers close the loop.</text>
+  <text filter="url(#tss)" class="sub mono" x="590" y="84" text-anchor="middle">runs/&lt;runId&gt;/ is written by the engine &#8212; adw web and the ledger read it back</text>
+  <g class="blk a1">
+    <rect x="140" y="120" width="900" height="54" rx="12" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+  <text filter="url(#tss)" class="psm" x="590" y="153" text-anchor="middle">one run &#8212; an ordered walk of nodes, bracketed by the engine</text>
+  </g>
+  <line class="ln a2" x1="590" y1="176" x2="220" y2="228" stroke="#475569" stroke-width="1.6"/>
+  <g class="blk a3">
+    <rect x="40" y="232" width="360" height="222" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname mono" x="62" y="268" fill="#FFFFFF">journal.jsonl</text>
+  <text filter="url(#tss)" class="tiny mono" x="62" y="290" fill="#38BDF8">the run history &#183; one JSON line per event</text>
+  <text filter="url(#tss)" class="tiny mono" x="62" y="318">run-start  node-start  node-end</text>
+  <text filter="url(#tss)" class="tiny mono" x="62" y="339">round  deadline  turn-ceiling</text>
+  <text filter="url(#tss)" class="tiny mono" x="62" y="360">route  gate-rerun  rebase</text>
+  <text filter="url(#tss)" class="tiny mono" x="62" y="381">pr-parked  pr-state  run-end</text>
+  <text filter="url(#tss)" class="tiny mono" x="62" y="402">&#8230; 140 event types in all</text>
+  <text filter="url(#tss)" class="tiny mono" x="62" y="423">just journal &lt;run-id&gt;</text>
+  </g>
+  <line class="ln a3" x1="590" y1="176" x2="590" y2="228" stroke="#475569" stroke-width="1.6"/>
+  <g class="blk a4">
+    <rect x="410" y="232" width="360" height="222" rx="14" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname mono" x="432" y="268" fill="#FFFFFF">spans/ &#183; transcripts/</text>
+  <text filter="url(#tss)" class="tiny mono" x="432" y="290" fill="#34D399">the second and third representations</text>
+  <text filter="url(#tss)" class="tiny mono" x="432" y="318">one OpenTelemetry span per node</text>
+  <text filter="url(#tss)" class="tiny mono" x="432" y="339">every agent session, verbatim</text>
+  <text filter="url(#tss)" class="tiny mono" x="432" y="360">the rendered prompt of every stage</text>
+  <text filter="url(#tss)" class="tiny mono" x="432" y="381">artifacts/ &#8212; what crossed each stage</text>
+  <text filter="url(#tss)" class="tiny mono" x="432" y="423">just usage &lt;run-id&gt;</text>
+  </g>
+  <line class="ln a4" x1="590" y1="176" x2="960" y2="228" stroke="#475569" stroke-width="1.6"/>
+  <g class="blk a5">
+    <rect x="780" y="232" width="360" height="222" rx="14" fill="#0F172A" stroke="#A78BFA" stroke-width="2"/>
+  <text filter="url(#tss)" class="pname mono" x="802" y="268" fill="#FFFFFF">ledger</text>
+  <text filter="url(#tss)" class="tiny mono" x="802" y="290" fill="#A78BFA">what the run taught the factory</text>
+  <text filter="url(#tss)" class="tiny mono" x="802" y="318">friction + learnings, per run</text>
+  <text filter="url(#tss)" class="tiny mono" x="802" y="339">written at run-end, per target</text>
+  <text filter="url(#tss)" class="tiny mono" x="802" y="360">adw retro &#8212; one run, judged</text>
+  <text filter="url(#tss)" class="tiny mono" x="802" y="381">adw improve &#8212; a prompt change,</text>
+  <text filter="url(#tss)" class="tiny mono" x="802" y="402">  filed as a new ticket</text>
+  <text filter="url(#tss)" class="tiny mono" x="802" y="423">adw learn triage</text>
+  </g>
+  <g class="pop a8">
+    <g class="pulse">    <rect x="240" y="488" width="700" height="92" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/></g>
+  <text filter="url(#tss)" class="pname mono" x="590" y="520" text-anchor="middle">adw web</text>
+  <text filter="url(#tss)" class="cap mono" x="590" y="544" text-anchor="middle">board &#183; backlog + dependency graph &#183; per-run gantt &#183; spend + headroom &#183; insights</text>
+  <text filter="url(#tss)" class="tiny mono" x="590" y="566" text-anchor="middle">reads runs/ and gh live over SSE &#183; 127.0.0.1 + token &#183; controls: pause, kill, retry &#8230;</text>
+  </g>
+  <g class="fade a10">
+  <text filter="url(#tss)" class="cap mono" x="590" y="620" text-anchor="middle">&#8220;what did run X do, and why&#8221; is answerable from artifacts alone &#8212; without rerunning anything.</text>
+  </g>
+</svg>
